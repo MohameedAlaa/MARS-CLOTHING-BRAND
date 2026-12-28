@@ -1,209 +1,248 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us — MARS</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/png" href="img/logo.png">
-    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" />
-    <style>
-        /* ---- About Page Styles ---- */
-        #about-head {
-            display: flex;
-            align-items: center;
-            gap: 60px;
-            padding: 80px;
-            background: var(--bg-color);
-        }
-        #about-head img {
-            width: 45%;
-            border-radius: 20px;
-            object-fit: cover;
-            box-shadow: var(--shadow-md);
-            flex-shrink: 0;
-        }
-        #about-head .about-text h2 {
-            font-size: 38px;
-            font-weight: 800;
-            letter-spacing: -1px;
-            margin-bottom: 20px;
-            line-height: 1.1;
-        }
-        #about-head .about-text h2 span {
-            color: var(--accent-color);
-        }
-        #about-head .about-text p {
-            color: var(--text-light);
-            font-size: 16px;
-            line-height: 1.8;
-            margin: 0 0 20px;
-        }
-        #about-head .about-text .about-tag {
-            display: inline-block;
-            padding: 8px 18px;
-            background: var(--bg-alt);
-            border: 1px solid var(--border-color);
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--text-main);
-            letter-spacing: 0.5px;
-        }
-
-        /* ---- Values Section ---- */
-        #feature {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 30px;
-            padding: 80px;
-            background: var(--bg-alt);
-        }
-        .values-heading {
-            width: 100%;
-            text-align: center;
-            margin-bottom: 20px;
-        }
-        .values-heading h2 {
-            font-size: 32px;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-        }
-        .values-heading p {
-            font-size: 15px;
-            color: var(--text-light);
-            margin: 8px 0 0;
-        }
-        .fe-box {
-            background: var(--bg-color);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 30px;
-            width: 220px;
-            text-align: center;
-            box-shadow: var(--shadow-sm);
-            transition: transform var(--transition), box-shadow var(--transition);
-        }
-        .fe-box:hover {
-            transform: translateY(-6px);
-            box-shadow: var(--shadow-md);
-        }
-        .fe-box img {
-            width: 70px;
-            margin-bottom: 15px;
-        }
-        .fe-box h6 {
-            font-size: 14px;
-            font-weight: 700;
-            color: var(--text-main);
-            letter-spacing: 0.5px;
-        }
-
-        @media (max-width: 900px) {
-            #about-head { flex-direction: column; padding: 40px 30px; }
-            #about-head img { width: 100%; }
-            #feature { padding: 40px 30px; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Atelier — MARS</title>
+  <meta name="description" content="Inside MARS Atelier Cairo — brutalist silhouettes, fine natural fabrics, and Red Horizon design philosophy.">
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Announcement Bar -->
-    <div id="announcement-bar">🔥 <span>SINGLES' DAY DEALS</span> — Save up to 20% on all orders &nbsp;|&nbsp; Free shipping on orders over EGP 500</div>
+  <div id="announcement-bar" role="region" aria-label="Atelier announcements">
+    <div class="ticker-track">
+      <div class="ticker-group">
+        <span><span class="accent">MARS ATELIER</span> · FOUNDED IN CAIRO, EGYPT</span>
+        <span class="sep" aria-hidden="true"></span>
+        <span>ARCHITECTURAL PROPORTIONS · SMALL-BATCH WINTER ARCHIVE</span>
+        <span class="sep" aria-hidden="true"></span>
+        <span>COMPLIMENTARY COURIER SHIPPING OVER EGP 1,500</span>
+        <span class="sep" aria-hidden="true"></span>
+      </div>
+      <div class="ticker-group" aria-hidden="true">
+        <span><span class="accent">MARS ATELIER</span> · FOUNDED IN CAIRO, EGYPT</span>
+        <span class="sep"></span>
+        <span>ARCHITECTURAL PROPORTIONS · SMALL-BATCH WINTER ARCHIVE</span>
+        <span class="sep"></span>
+        <span>COMPLIMENTARY COURIER SHIPPING OVER EGP 1,500</span>
+        <span class="sep"></span>
+      </div>
+    </div>
+  </div>
 
-    <section id="header">
-        <a href="index.html" class="logo-link"><img src="img/logo.png" width="90" class="logo" alt="MARS Logo"></a>
+  <header id="header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-mark" aria-label="MARS Home">
+        <svg class="brand-emblem" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="6" fill="#c84b31"/>
+          <ellipse cx="16" cy="16" rx="14" ry="5.5" transform="rotate(-24 16 16)" stroke="#f4efe8" stroke-width="1.2"/>
+          <circle cx="27.5" cy="11.2" r="1.8" fill="#b89166"/>
+        </svg>
+        <span>
+          <span class="brand-wordmark">MARS</span>
+          <span class="brand-sub">Atelier Cairo</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-primary">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="men.html">Men</a></li>
+          <li><a href="women.html">Women</a></li>
+          <li><a class="active" href="about.html">Atelier</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="signin.html" class="nav-utility-link desktop-only">Account</a>
+        <a href="cart.html" class="bag-trigger" aria-label="Shopping Bag">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 7h12l1 13H5L6 7z"/>
+            <path d="M9 7V5a3 3 0 0 1 6 0v2"/>
+          </svg>
+          <span class="bag-label">Bag</span>
+          <span class="bag-count is-empty">0</span>
+        </a>
+        <button type="button" class="mobile-menu-btn" onclick="toggleMenu()" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M10 17h10"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop"></div>
+  <aside id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+    <div>
+      <div class="mobile-drawer-head">
+        <span class="brand-wordmark">MARS</span>
+        <button type="button" class="drawer-close-btn" onclick="toggleMenu(false)" aria-label="Close navigation menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <ul class="mobile-drawer-links">
+        <li><a href="index.html"><span>Home</span><span class="idx">01</span></a></li>
+        <li><a href="men.html"><span>Men's Archive</span><span class="idx">02</span></a></li>
+        <li><a href="women.html"><span>Women's Archive</span><span class="idx">03</span></a></li>
+        <li><a class="active" href="about.html"><span>The Atelier</span><span class="idx">04</span></a></li>
+        <li><a href="contact.html"><span>Contact</span><span class="idx">05</span></a></li>
+      </ul>
+    </div>
+    <div class="mobile-drawer-footer">
+      <a href="signin.html">Client Sign In →</a>
+      <a href="createNEW.html">Create Demo Account →</a>
+      <a href="cart.html">View Shopping Bag →</a>
+    </div>
+  </aside>
+
+  <main>
+    <section class="collection-hero">
+      <img class="collection-hero-bg" src="img/pexels-cottonbro-5119929.jpg" alt="MARS Atelier Desert Manifesto" data-parallax="8">
+      <div class="collection-hero-scrim"></div>
+      <div class="collection-hero-inner">
         <div>
-            <ul id="navbar">
-                <li><a href="index.html">HOME</a></li>
-                <li><a href="men.html">MEN</a></li>
-                <li><a href="women.html">WOMEN</a></li>
-                <li id="lg-bag"><a href="cart.html"><img src="img/shopping-bag-3049.png" width="25" alt="Cart"></a></li>
-                <div id="close" onclick="toggleMenu()"><i class="fas fa-times"></i></div>
-                <div id="Account">
-                    <ul>
-                        <li><a href="createNEW.html">Create An Account</a></li>
-                        <li><a href="signin.html">Sign In</a></li>
-                    </ul>
-                </div>
-            </ul>
-        </div>
-        <div id="mobil">
-            <a href="cart.html"><i class="fa fa-shopping-bag" aria-hidden="true"></i></a>
-            <i id="bar" class="fas fa-outdent" onclick="toggleMenu()"></i>
-        </div>
-    </section>
-
-    <section id="page-header">
-        <div class="breadcrumb">
+          <nav class="breadcrumb-nav" aria-label="Breadcrumb">
             <a href="index.html">Home</a>
-            <span class="sep">›</span>
-            <span>About</span>
+            <span class="sep">/</span>
+            <span>The Atelier</span>
+          </nav>
+          <h1>Who We Are</h1>
+          <p>Sculptural minimalism shaped by arid horizons, monolithic tailoring, and contemporary Cairo craft.</p>
         </div>
-        <h1>Who We Are</h1>
-        <p>Bold fashion. Timeless design. Made for the daring.</p>
+        <div class="collection-meta-badge">Est. Cairo · 30.0444° N</div>
+      </div>
     </section>
 
-    <section id="about-head">
-        <img src="img/about/a6.jpg" alt="About MARS Brand">
-        <div class="about-text">
-            <h2>Fashion for the <span>bold.</span><br>Built for everyone.</h2>
-            <p>MARS is an emerging clothing brand that seeks to revolutionize the fashion industry by blending modern aesthetics with timeless design. We believe that fashion is personal — an extension of identity, not just clothing.</p>
-            <p>Our collections are crafted to empower both men and women to express themselves authentically. From winter essentials to statement pieces, every item in the MARS lineup is built with quality and intention.</p>
-            <span class="about-tag">🌍 Est. Cairo, Egypt</span>
+    <section class="editorial-section">
+      <div class="container">
+        <div class="atelier-story-grid">
+          <div class="atelier-media-stack" data-reveal="up">
+            <div class="atelier-primary-photo">
+              <img src="img/pexels-cottonbro-5119917.jpg" alt="MARS Red Horizon Desert Campaign">
+            </div>
+            <div class="atelier-inset-photo">
+              <img src="img/two-models-wearing-beautiful-outfit-middle-desert_966909-58.png" alt="MARS Martian Dunes Study">
+            </div>
+          </div>
+
+          <div class="atelier-copy" data-reveal="up">
+            <span class="eyebrow">Atelier Manifesto</span>
+            <h2>Garments cut for <em>stillness</em> and stark velocity.</h2>
+            <p>
+              MARS is an independent fashion house born in Cairo with a singular thesis: apparel should feel architectural, tactile, and stripped of disposable noise. We draw from barren Martian geology — obsidian shadow, sun-baked limestone bone, oxidized iron vermilion, and brushed bronze.
+            </p>
+            <p>
+              Across our Men's and Women's archives, every garment begins with weight and drape: 480 GSM organic cotton fleece, compact fine-gauge merino, fluid suiting twill, and structured matte-grain outerwear tailored to endure years of wear.
+            </p>
+            <div class="hero-cta-row" style="margin-top:28px;">
+              <a href="men.html" class="btn btn-primary">Explore Men</a>
+              <a href="women.html" class="btn btn-ghost">Explore Women</a>
+            </div>
+          </div>
         </div>
+      </div>
     </section>
 
-    <section id="feature">
-        <div class="values-heading">
-            <h2>Why MARS?</h2>
-            <p>Everything we do is rooted in quality, creativity, and community.</p>
+    <section class="editorial-section">
+      <div class="container">
+        <div class="section-header-bar" data-reveal="up">
+          <div class="section-title-group">
+            <span class="eyebrow">Atelier Discipline</span>
+            <h2>Four pillars of the <em>MARS</em> house</h2>
+          </div>
+          <a href="contact.html" class="section-aside-link">Visit Cairo Showroom →</a>
         </div>
 
-        <div class="fe-box">
-            <img src="img/feature/s1.png" alt="Free Shipping">
-            <h6>Free Shipping</h6>
+        <div class="pillars-grid" data-stagger-grid>
+          <article class="pillar-card">
+            <span class="pillar-num">01 / TEXTILES</span>
+            <h3>Dense Natural Mill Fabrics</h3>
+            <p>Compact merino, heavyweight 460–480 GSM loopback fleece, and dry-hand twill sourced for long-term structure.</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-num">02 / DISPATCH</span>
+            <h3>Complimentary Courier</h3>
+            <p>Express Cairo and nationwide courier dispatch included automatically on every archive bag above EGP 1,500.</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-num">03 / SILHOUETTE</span>
+            <h3>Architectural Restraint</h3>
+            <p>Drop-shoulder volume balanced with razor-clean pleats and monochromatic layering across both divisions.</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-num">04 / EDITION</span>
+            <h3>Small-Batch Drops</h3>
+            <p>Numbered seasonal editions built intentionally to resist fast-fashion overproduction and seasonal waste.</p>
+          </article>
         </div>
-        <div class="fe-box">
-            <img src="img/feature/s2.png" alt="Online Order">
-            <h6>Online Order</h6>
-        </div>
-        <div class="fe-box">
-            <img src="img/feature/s3.png" alt="Save Money">
-            <h6>Save Money</h6>
-        </div>
-        <div class="fe-box">
-            <img src="img/feature/s4.png" alt="Promotions">
-            <h6>Promotions</h6>
-        </div>
+      </div>
     </section>
+  </main>
 
-    <footer class="section-p1">
-        <div class="footer-col">
-            <img class="logo" src="img/logo.png" width="65" alt="Company Logo">
-            <p style="font-size:13px; margin-top:15px;">MARS &mdash; Fashion for the bold.</p>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-mark">
+            <svg class="brand-emblem" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <circle cx="16" cy="16" r="6" fill="#c84b31"/>
+              <ellipse cx="16" cy="16" rx="14" ry="5.5" transform="rotate(-24 16 16)" stroke="#f4efe8" stroke-width="1.2"/>
+              <circle cx="27.5" cy="11.2" r="1.8" fill="#b89166"/>
+            </svg>
+            <span class="brand-wordmark">MARS</span>
+          </a>
+          <p>Avant-garde minimalist apparel crafted in Cairo. Sculpted proportions, dense natural textiles, and dark planetary restraint.</p>
+          <div class="footer-coords">30.0444° N · 31.2357° E · CAIRO, EGYPT</div>
         </div>
-        <div class="footer-col">
-            <h4>About Us</h4>
-            <ul>
-                <li><a href="about.html">Who We Are</a></li>
-                <li><a href="contact.html">Contact Information</a></li>
-                <li><a href="#">Shipping &amp; Delivery</a></li>
-                <li><a href="#">Privacy Policy</a></li>
-            </ul>
-        </div>
-        <div class="footer-col">
-            <h4>Customer Service</h4>
-            <ul>
-                <li><a href="signin.html">Login to Account</a></li>
-                <li><a href="cart.html">Shopping Cart</a></li>
-                <li><a href="#">Wishlist</a></li>
-                <li><a href="#">Order Tracking</a></li>
-            </ul>
-        </div>
-        <div class="copyright">&copy; 2025 MARS. All rights reserved.</div>
-    </footer>
 
-<script src="script.js"></script>
+        <div class="footer-col">
+          <h4>Collections</h4>
+          <ul>
+            <li><a href="men.html">Men's Archive (08)</a></li>
+            <li><a href="women.html">Women's Archive (08)</a></li>
+            <li><a href="sproduct.html?id=m-01">Signature Polo Knit</a></li>
+            <li><a href="wsproduct.html?id=w-01">Wide Twill Trousers</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Maison</h4>
+          <ul>
+            <li><a href="about.html">About the Atelier</a></li>
+            <li><a href="contact.html">Contact &amp; Showroom</a></li>
+            <li><a href="index.html#featured-archive">Featured Silhouettes</a></li>
+            <li><a href="index.html#editorial-campaign">AW26 Campaign</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Client Services</h4>
+          <ul>
+            <li><a href="cart.html">Shopping Bag</a></li>
+            <li><a href="signin.html">Client Sign In (Demo)</a></li>
+            <li><a href="createNEW.html">Create Account (Demo)</a></li>
+            <li><a href="contact.html">Shipping &amp; Inquiries</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 MARS ATELIER. ALL RIGHTS RESERVED.</span>
+        <span>RED HORIZON · STATIC FRONT-END SHOWCASE</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="mars-motion.js" defer></script>
 </body>
 </html>

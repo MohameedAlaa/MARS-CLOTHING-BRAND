@@ -1,228 +1,267 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>MARS: WOMEN SECTION </title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/png" href="img/logo.png">
-    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wide Architectural Twill Trousers — MARS Atelier</title>
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-    <!-- Announcement Bar -->
-    <div id="announcement-bar">🔥 <span>SINGLES' DAY DEALS</span> — Save up to 20% on all orders &nbsp;|&nbsp; Free shipping on orders over EGP 500</div>
+  <div id="announcement-bar" role="region" aria-label="Atelier announcements">
+    <div class="ticker-track">
+      <div class="ticker-group">
+        <span><span class="accent">AW26 RED HORIZON</span> · COMPLIMENTARY SHIPPING OVER EGP 1,500</span>
+        <span class="sep" aria-hidden="true"></span>
+        <span>SELECT YOUR SIZE BELOW · LIVE BAG PERSISTENCE</span>
+        <span class="sep" aria-hidden="true"></span>
+        <span>CAIRO ATELIER · SMALL-BATCH PRODUCTION</span>
+        <span class="sep" aria-hidden="true"></span>
+      </div>
+      <div class="ticker-group" aria-hidden="true">
+        <span><span class="accent">AW26 RED HORIZON</span> · COMPLIMENTARY SHIPPING OVER EGP 1,500</span>
+        <span class="sep"></span>
+        <span>SELECT YOUR SIZE BELOW · LIVE BAG PERSISTENCE</span>
+        <span class="sep"></span>
+        <span>CAIRO ATELIER · SMALL-BATCH PRODUCTION</span>
+        <span class="sep"></span>
+      </div>
+    </div>
+  </div>
 
-    <script src="script.js"></script>
+  <header id="header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-mark" aria-label="MARS Home">
+        <svg class="brand-emblem" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="6" fill="#c84b31"/>
+          <ellipse cx="16" cy="16" rx="14" ry="5.5" transform="rotate(-24 16 16)" stroke="#f4efe8" stroke-width="1.2"/>
+          <circle cx="27.5" cy="11.2" r="1.8" fill="#b89166"/>
+        </svg>
+        <span>
+          <span class="brand-wordmark">MARS</span>
+          <span class="brand-sub">Atelier Cairo</span>
+        </span>
+      </a>
 
-    <section id="header">
-    
-        <a href="index.html" class="logo-link"><img src="img/logo.png" width="90" class="logo" alt=""></a>
-        
-        <div>
-            <ul id="navbar">
-    
-                <li><a href="index.html">HOME</a></li>
-                
-                <li><a href="men.html">MEN</a></li>
-                <li><a class="active" href="women.html">WOMEN</a></li>
-                <li><a href="cart.html"><img src="img/shopping-bag-3049.png" width="25" alt=""></i></a></li>
-            
-                <div id="Account">
-                    <ul>
-                        <li><a href="createNEW.html">Create An Account</a></li>
-                        <li><a href="signin.html">Sign In</a></li>
-                    </ul>
-                </div> 
-    
-            </ul>
-        </div>
-        
-        <div id="mobil">
-            <a href="cart.html"><i class="fa fa-shopping-bag" aria-hidden="true"></i></a>
-            <i id="bar" class="fas fa-outdent" onclick="toggleMenu()"></i>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-primary">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="men.html">Men</a></li>
+          <li><a class="active" href="women.html">Women</a></li>
+          <li><a href="about.html">Atelier</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="signin.html" class="nav-utility-link desktop-only">Account</a>
+        <a href="cart.html" class="bag-trigger" aria-label="Shopping Bag">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 7h12l1 13H5L6 7z"/>
+            <path d="M9 7V5a3 3 0 0 1 6 0v2"/>
+          </svg>
+          <span class="bag-label">Bag</span>
+          <span class="bag-count is-empty">0</span>
+        </a>
+        <button type="button" class="mobile-menu-btn" onclick="toggleMenu()" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M10 17h10"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop"></div>
+  <aside id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+    <div>
+      <div class="mobile-drawer-head">
+        <span class="brand-wordmark">MARS</span>
+        <button type="button" class="drawer-close-btn" onclick="toggleMenu(false)" aria-label="Close navigation menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <ul class="mobile-drawer-links">
+        <li><a href="index.html"><span>Home</span><span class="idx">01</span></a></li>
+        <li><a href="men.html"><span>Men's Archive</span><span class="idx">02</span></a></li>
+        <li><a class="active" href="women.html"><span>Women's Archive</span><span class="idx">03</span></a></li>
+        <li><a href="about.html"><span>The Atelier</span><span class="idx">04</span></a></li>
+        <li><a href="contact.html"><span>Contact</span><span class="idx">05</span></a></li>
+      </ul>
+    </div>
+    <div class="mobile-drawer-footer">
+      <a href="signin.html">Client Sign In →</a>
+      <a href="createNEW.html">Create Demo Account →</a>
+      <a href="cart.html">View Shopping Bag →</a>
+    </div>
+  </aside>
+
+  <main>
+    <section id="pdp-root" class="pdp-section" data-default-id="w-01">
+      <div class="container">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb" style="margin-bottom:28px;">
+          <a href="index.html">Home</a>
+          <span class="sep">/</span>
+          <a id="pdp-crumb-dept" href="women.html">Women</a>
+          <span class="sep">/</span>
+          <span id="pdp-crumb-name">Wide Architectural Twill Trousers</span>
+        </nav>
+
+        <div class="pdp-grid">
+          <div class="pdp-gallery">
+            <div class="pdp-main-frame">
+              <img
+                id="MainImg"
+                src="img/women-pro/wp1/EID-0eda9be8b290dabc4ec2d9f0d1f83f37f2876109.jpeg"
+                alt="Wide Architectural Twill Trousers"
+              >
+            </div>
+            <div id="pdp-thumbs" class="pdp-thumbs">
+              <!-- Populated dynamically with all real angles -->
+            </div>
           </div>
-        
-       </section>
-   
-<section id="prodetails" class="section-p1">
-    <div id="single-pro-img">
-        <!-- Main product image -->
-        <img 
-            src="img/women-pro/wp1/EID-0eda9be8b290dabc4ec2d9f0d1f83f37f2876109.jpeg" 
-            class="main-img" 
-            id="MainImg" 
-            alt="Main product image"
-        >
-        
-        <!-- Thumbnail images -->
-        <div class="small-img-group">
-            <div class="small-img-col">
-                <img 
-                    src="img/women-pro/wp1/EID-0eda9be8b290dabc4ec2d9f0d1f83f37f2876109.jpeg" 
-                    class="small-img" 
-                    alt="Thumbnail 1 of product"
-                >
+
+          <div class="pdp-info">
+            <div class="pdp-sku-row">
+              <span id="pdp-sku">MRS-W01</span>
+              <span id="pdp-category">Tailoring</span>
             </div>
-            <div class="small-img-col">
-                <img 
-                    src="img/women-pro/wp1/EID-5198cc47649c87bea9977121ada04a792cd5c007.jpeg" 
-                    class="small-img" 
-                    alt="Thumbnail 2 of product"
-                >
+
+            <h1 id="pdp-title">Wide Architectural Twill Trousers</h1>
+            <div id="pdp-price" class="pdp-price">EGP 1,300.00</div>
+
+            <div class="pdp-field-label">
+              <span>Select Size</span>
+              <span style="color:var(--text-muted);">True to atelier cut</span>
             </div>
-            <div class="small-img-col">
-                <img 
-                    src="img/women-pro/wp1/EID-77ce6eb12c1d153ada8ab9b9089f31ecc7f9bcb4.jpeg" 
-                    class="small-img" 
-                    alt="Thumbnail 3 of product"
-                >
+            <div id="size-picker" class="size-picker" role="group" aria-label="Choose garment size">
+              <button type="button" class="size-opt" data-size="XS">XS</button>
+              <button type="button" class="size-opt" data-size="S">S</button>
+              <button type="button" class="size-opt active" data-size="M">M</button>
+              <button type="button" class="size-opt" data-size="L">L</button>
+              <button type="button" class="size-opt" data-size="XL">XL</button>
             </div>
-            <div class="small-img-col">
-                <img 
-                    src="img/women-pro/wp1/EID-7cb358a7d6defc554f8f539dfb46bf5f7d43d092.jpeg" 
-                    class="small-img" 
-                    alt="Thumbnail 4 of product"
-                >
+
+            <div class="pdp-field-label">
+              <span>Quantity</span>
+              <span style="color:var(--text-muted);">In stock · Cairo Atelier</span>
             </div>
-        </div>
-    </div>
-    <div id="single-pro-det">
-        <!-- Breadcrumb -->
-        <h6>Home / Women</h6>
-    
-        <!-- Product Title -->
-        <h4>Wide twill trousers/h4>
-    
-        <!-- Product Price -->
-        <h2>EGP 1300.00</h2>
-    
-        <!-- Size Selection -->
-        <label for="size-select" class="label">Select Size:</label>
-        <select id="size-select">
-            <option disabled selected>Select Size</option>
-            <option>Small</option>
-            <option>Large</option>
-            <option>XL</option>
-            <option>XXL</option>
-        </select>
-    
-        <!-- Quantity Selector -->
-        <label for="quantity-input" class="label">Quantity:</label>
-        <input type="number" id="quantity-input" value="1" min="1">
-    
-        <!-- Add to Cart Button -->
-        <button class="btn-add-cart">Add to Cart</button>
-    
-        <!-- Product Details -->
-        <h4>Product Details</h4>
-        <p>
-           Loose-fit trousers in twill with a high waist, zip fly and a concealed button and hook-and-bar fastener. Diagonal side pockets, welt back pockets and wide legs with pleats at the front and creases down the front and back.
-        </p>
-    </div>
-    
-    </div>
-</section>
-
-<hr>
-<section id="prodact1"class="section-p1">
-    <div class="main-contenar">
-
-        <div class="pro">
-            <img src="img/women-pro/wp5/EID-51f83918bd2726a83964e5206a9b2f738e136227.jpeg" width="200" alt="">
-        
-        <div class="des">
-            <span>MARS</span>
-            <h5>Printed sweatshirt with zip</h5>
-            <h4>EGP 2,190</h4>
-            <div class="cart"><a href="#"><img src="img/Products/pngegg.png" width="25" alt=""></a></div>
-        </div>
-        </div>
-        
-        <div class="pro">
-            <img src="img/women-pro/wp6/EID-1edf1918236a75d271a5ed631635d58120dfdd66.jpeg" width="200" alt="">
-        
-        <div class="des">
-            <span>MARS</span>
-            <h5>Colour block baggy cargo jeans</h5>
-            <h4>EGP 2,990</h4>
-            <div class="cart"><a href="#"><img src="img/Products/pngegg.png" width="25" alt=""></a></div>
-        </div>
-        </div>
-        
-        <div class="pro">
-            <img src="img/women-pro/wp7/EID-036af9fbec704445a959867f3fef7c9d2fddec25.jpeg" width="200" alt="">
-        
-        <div class="des">
-            <span>MARS</span>
-            <h5>Zip sweatshirt</h5>
-            <h4>EGP 2,190</h4>
-            <div class="cart"><a href="#"><img src="img/Products/pngegg.png" width="25" alt=""></a></div>
-        </div>
-        </div>
-        
-        <div class="pro">
-            <img src="img/women-pro/wp8/EID-9e5709604965c4ae47b623d6befa8b49b7ca1474.jpeg" width="200" alt="">
-        
-        <div class="des">
-            <span>MARS</span>
-            <h5>Faux leather oversize jacket</h5>
-            <h4>EGP 3,990</h4>
-            <div class="cart"><a href="#"><img src="img/Products/pngegg.png" width="25" alt=""></a></div>
-        </div>
-        </div>
-        
+            <div class="pdp-qty-cta">
+              <div class="qty-stepper">
+                <button type="button" id="qty-dec" aria-label="Decrease quantity">−</button>
+                <input type="number" id="quantity-input" value="1" min="1" max="10" aria-label="Quantity">
+                <button type="button" id="qty-inc" aria-label="Increase quantity">+</button>
+              </div>
+              <button type="button" id="pdp-add-to-bag" class="btn btn-primary" style="width:100%;">
+                <span>Add to Bag</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
             </div>
+
+            <p id="pdp-desc" class="pdp-description">
+              Loose-fit architectural trousers tailored in dense twill with a high waist, concealed hook-and-bar closure, deep front pleats, and razor-sharp pressed leg creases.
+            </p>
+
+            <div class="pdp-specs">
+              <div class="pdp-spec-item">
+                <span>Composition</span>
+                <strong id="pdp-fabric">Fluid Italian-Weave Suiting Twill</strong>
+              </div>
+              <div class="pdp-spec-item">
+                <span>Silhouette</span>
+                <strong id="pdp-fit">High-Waist Wide</strong>
+              </div>
+              <div class="pdp-spec-item">
+                <span>Colorway</span>
+                <strong id="pdp-color">Espresso / Charcoal</strong>
+              </div>
+              <div class="pdp-spec-item">
+                <span>Dispatch</span>
+                <strong>Complimentary over EGP 1,500</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section">
+      <div class="container">
+        <div class="section-header-bar" data-reveal="up">
+          <div class="section-title-group">
+            <span class="eyebrow">Companion Pieces</span>
+            <h2>Continue the <em>Silhouette</em></h2>
+          </div>
+          <a href="women.html" class="section-aside-link">View Full Women's Archive →</a>
+        </div>
+        <div id="pdp-related-grid" class="product-grid" data-stagger-grid></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-mark">
+            <svg class="brand-emblem" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <circle cx="16" cy="16" r="6" fill="#c84b31"/>
+              <ellipse cx="16" cy="16" rx="14" ry="5.5" transform="rotate(-24 16 16)" stroke="#f4efe8" stroke-width="1.2"/>
+              <circle cx="27.5" cy="11.2" r="1.8" fill="#b89166"/>
+            </svg>
+            <span class="brand-wordmark">MARS</span>
+          </a>
+          <p>Avant-garde minimalist apparel crafted in Cairo. Sculpted proportions, dense natural textiles, and dark planetary restraint.</p>
+          <div class="footer-coords">30.0444° N · 31.2357° E · CAIRO, EGYPT</div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Collections</h4>
+          <ul>
+            <li><a href="men.html">Men's Archive (08)</a></li>
+            <li><a href="women.html">Women's Archive (08)</a></li>
+            <li><a href="sproduct.html?id=m-01">Signature Polo Knit</a></li>
+            <li><a href="wsproduct.html?id=w-01">Wide Twill Trousers</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Maison</h4>
+          <ul>
+            <li><a href="about.html">About the Atelier</a></li>
+            <li><a href="contact.html">Contact &amp; Showroom</a></li>
+            <li><a href="index.html#featured-archive">Featured Silhouettes</a></li>
+            <li><a href="index.html#editorial-campaign">AW26 Campaign</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Client Services</h4>
+          <ul>
+            <li><a href="cart.html">Shopping Bag</a></li>
+            <li><a href="signin.html">Client Sign In (Demo)</a></li>
+            <li><a href="createNEW.html">Create Account (Demo)</a></li>
+            <li><a href="contact.html">Shipping &amp; Inquiries</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 MARS ATELIER. ALL RIGHTS RESERVED.</span>
+        <span>RED HORIZON · STATIC FRONT-END SHOWCASE</span>
+      </div>
     </div>
- </section>
+  </footer>
 
- <hr>
- <footer class="section-p1">
-    <div class="footer-col">
-        <img class="logo" src="img/logo.png" width="65" alt="Company Logo">
-       
-    </div>
-
-    <div class="footer-col">
-        <h4>About Us</h4>
-        <ul>
-            <li><a href="about.html">Who We Are</a></li>
-            <li><a href="contact.html">Contact Information</a></li>
-            <li><a href="#">Shipping & Delivery</a></li>
-            <li><a href="#">Privacy Policy</a></li>
-            <li><a href="#">Terms & Conditions</a></li>
-        </ul>
-    </div>
-
-    <div class="footer-col">
-        <h4>Customer Service</h4>
-        <ul>
-            <li><a href="signin.html">Login to Account</a></li>
-            <li><a href="cart.html">Shopping Cart</a></li>
-            <li><a href="#">Wishlist</a></li>
-            <li><a href="#">Order Tracking</a></li>
-        </ul>
-    </div>
-</footer>
-
-<script>
-var MainImg = document.getElementById("MainImg");
-var smalling = document.getElementsByClassName("small-img");
-
-smalling[0].onclick = function(){
-    MainImg.src = smalling[0].src;
-}
-smalling[1].onclick = function(){
-    MainImg.src = smalling[1].src;
-}
-smalling[2].onclick = function(){
-    MainImg.src = smalling[2].src;
-}
-smalling[3].onclick = function(){
-    MainImg.src = smalling[3].src;
-}
- </script>
- 
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="catalog.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="mars-motion.js" defer></script>
 </body>
 </html>

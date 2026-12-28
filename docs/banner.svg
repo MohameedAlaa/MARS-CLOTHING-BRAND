@@ -1,0 +1,241 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-labelledby="marsBannerTitle marsBannerDesc">
+  <title id="marsBannerTitle">MARS — Red Horizon Luxury Fashion Storefront</title>
+  <desc id="marsBannerDesc">Dark-mode editorial SVG banner with animated Martian orbital rings, rust-vermilion planetary sphere, and luxury atelier typography.</desc>
+
+  <defs>
+    <radialGradient id="nebulaGlow" cx="78%" cy="48%" r="46%">
+      <stop offset="0%" stop-color="#c84b31" stop-opacity="0.34"/>
+      <stop offset="45%" stop-color="#8c3220" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#080707" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="bronzeWash" cx="18%" cy="84%" r="48%">
+      <stop offset="0%" stop-color="#b89166" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#080707" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="marsSphere" cx="35%" cy="32%" r="70%">
+      <stop offset="0%" stop-color="#e36d4f"/>
+      <stop offset="32%" stop-color="#c84b31"/>
+      <stop offset="68%" stop-color="#5d1d14"/>
+      <stop offset="100%" stop-color="#130807"/>
+    </radialGradient>
+
+    <linearGradient id="ringStrokePrimary" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b89166" stop-opacity="0.12"/>
+      <stop offset="45%" stop-color="#f4efe8" stop-opacity="0.72"/>
+      <stop offset="78%" stop-color="#c84b31" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#b89166" stop-opacity="0.12"/>
+    </linearGradient>
+
+    <linearGradient id="ringStrokeSecondary" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c84b31" stop-opacity="0.75"/>
+      <stop offset="50%" stop-color="#b89166" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#f4efe8" stop-opacity="0.1"/>
+    </linearGradient>
+
+    <linearGradient id="horizonWave" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c84b31" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#c84b31" stop-opacity="0.52"/>
+      <stop offset="62%" stop-color="#b89166" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#f4efe8" stop-opacity="0"/>
+    </linearGradient>
+
+    <clipPath id="planetClip">
+      <circle cx="995" cy="182" r="88"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .bg-grid {
+      stroke: #f4efe8;
+      stroke-opacity: 0.055;
+      stroke-width: 1;
+    }
+    .eyebrow-text {
+      font-family: 'Helvetica Neue', 'Segoe UI', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3.4px;
+      fill: #b89166;
+    }
+    .wordmark {
+      font-family: 'Helvetica Neue', 'Segoe UI', Arial, sans-serif;
+      font-size: 98px;
+      font-weight: 800;
+      letter-spacing: 14px;
+      fill: #f4efe8;
+    }
+    .subtitle {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-size: 22px;
+      letter-spacing: 0.6px;
+      fill: #d8cfc6;
+    }
+    .coord-text {
+      font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 2.2px;
+      fill: #8d837a;
+    }
+    .pill-text {
+      font-family: 'Helvetica Neue', 'Segoe UI', Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      fill: #e9e2d9;
+    }
+
+    @keyframes pulseBeacon {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.76); }
+    }
+
+    @keyframes orbitDash {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -720; }
+    }
+
+    @keyframes orbitDashReverse {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: 560; }
+    }
+
+    @keyframes ringFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes dustDriftA {
+      0%, 100% { transform: translate(0px, 0px); opacity: 0.35; }
+      50% { transform: translate(12px, -9px); opacity: 0.9; }
+    }
+
+    @keyframes dustDriftB {
+      0%, 100% { transform: translate(0px, 0px); opacity: 0.25; }
+      50% { transform: translate(-10px, 7px); opacity: 0.78; }
+    }
+
+    @keyframes waveBreath {
+      0%, 100% { opacity: 0.55; transform: translateX(0px); }
+      50% { opacity: 0.92; transform: translateX(14px); }
+    }
+
+    .beacon {
+      transform-origin: 76px 68px;
+      animation: pulseBeacon 2.6s ease-in-out infinite;
+    }
+    .orbit-flow {
+      stroke-dasharray: 180 42 54 32;
+      animation: orbitDash 24s linear infinite;
+    }
+    .orbit-flow-rev {
+      stroke-dasharray: 110 38 24 28;
+      animation: orbitDashReverse 18s linear infinite;
+    }
+    .orbital-assembly {
+      animation: ringFloat 7s ease-in-out infinite;
+    }
+    .dust-a {
+      animation: dustDriftA 6.4s ease-in-out infinite;
+    }
+    .dust-b {
+      animation: dustDriftB 8.2s ease-in-out infinite;
+    }
+    .silk-wave {
+      animation: waveBreath 9s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .beacon, .orbit-flow, .orbit-flow-rev, .orbital-assembly, .dust-a, .dust-b, .silk-wave {
+        animation: none;
+      }
+    }
+  </style>
+
+  <!-- Obsidian Matte Background -->
+  <rect width="1280" height="360" rx="8" fill="#080707"/>
+  <rect width="1280" height="360" rx="8" fill="url(#nebulaGlow)"/>
+  <rect width="1280" height="360" rx="8" fill="url(#bronzeWash)"/>
+
+  <!-- Subtle Architectural Hairline Grid -->
+  <g class="bg-grid">
+    <line x1="68" y1="36" x2="1212" y2="36"/>
+    <line x1="68" y1="324" x2="1212" y2="324"/>
+    <line x1="68" y1="36" x2="68" y2="324"/>
+    <line x1="720" y1="36" x2="720" y2="324"/>
+    <line x1="1212" y1="36" x2="1212" y2="324"/>
+  </g>
+
+  <!-- Subtle Flowing Martian Red-Silk Horizon Curves -->
+  <g class="silk-wave" fill="none">
+    <path d="M 0 295 C 240 250, 460 335, 760 270 C 960 228, 1110 268, 1280 232" stroke="url(#horizonWave)" stroke-width="1.3"/>
+    <path d="M 0 314 C 290 278, 520 352, 820 290 C 1010 252, 1140 288, 1280 258" stroke="url(#horizonWave)" stroke-width="0.9" opacity="0.65"/>
+  </g>
+
+  <!-- Right Orbital Mars Assembly -->
+  <g class="orbital-assembly">
+    <!-- Back half of outer orbital ring -->
+    <ellipse cx="995" cy="182" rx="196" ry="56" transform="rotate(-19 995 182)" fill="none" stroke="url(#ringStrokeSecondary)" stroke-width="1.2" opacity="0.45"/>
+    <ellipse cx="995" cy="182" rx="150" ry="42" transform="rotate(14 995 182)" fill="none" stroke="#c84b31" stroke-opacity="0.32" stroke-width="1" class="orbit-flow-rev"/>
+
+    <!-- Martian Planet Core -->
+    <circle cx="995" cy="182" r="88" fill="url(#marsSphere)"/>
+
+    <!-- Subtle atmospheric desert bands clipped to sphere -->
+    <g clip-path="url(#planetClip)" opacity="0.24" fill="none">
+      <path d="M 895 148 Q 995 128, 1095 156" stroke="#f4efe8" stroke-width="9"/>
+      <path d="M 890 186 Q 995 206, 1105 174" stroke="#b89166" stroke-width="6"/>
+      <path d="M 900 220 Q 995 234, 1095 212" stroke="#220906" stroke-width="11"/>
+    </g>
+
+    <!-- Rim highlight -->
+    <circle cx="995" cy="182" r="88" fill="none" stroke="#f4efe8" stroke-opacity="0.2" stroke-width="1"/>
+
+    <!-- Animated foreground orbital ring -->
+    <ellipse cx="995" cy="182" rx="196" ry="56" transform="rotate(-19 995 182)" fill="none" stroke="url(#ringStrokePrimary)" stroke-width="1.6" class="orbit-flow"/>
+
+    <!-- Orbital Telemetry Nodes -->
+    <circle cx="1179" cy="119" r="4" fill="#f4efe8"/>
+    <circle cx="1179" cy="119" r="9" fill="none" stroke="#c84b31" stroke-opacity="0.65" stroke-width="1"/>
+    <circle cx="848" cy="219" r="3" fill="#b89166"/>
+  </g>
+
+  <!-- Floating Atmospheric Dust Motes -->
+  <g>
+    <circle class="dust-a" cx="764" cy="96" r="1.8" fill="#c84b31"/>
+    <circle class="dust-b" cx="838" cy="284" r="1.6" fill="#b89166"/>
+    <circle class="dust-a" cx="1142" cy="264" r="2" fill="#f4efe8"/>
+    <circle class="dust-b" cx="905" cy="72" r="1.5" fill="#b89166"/>
+    <circle class="dust-a" cx="1186" cy="188" r="1.6" fill="#c84b31"/>
+    <circle class="dust-b" cx="678" cy="242" r="1.4" fill="#c84b31"/>
+  </g>
+
+  <!-- Top Telemetry Row -->
+  <circle class="beacon" cx="76" cy="68" r="3.8" fill="#c84b31"/>
+  <text x="92" y="72" class="eyebrow-text">ATELIER CAIRO · AW26 RED HORIZON ARCHIVE</text>
+  <text x="1192" y="72" text-anchor="end" class="coord-text">30.0444° N / 31.2357° E</text>
+
+  <!-- Monumental Brand Typography -->
+  <text x="86" y="190" class="wordmark">MARS<tspan fill="#c84b31">.</tspan></text>
+  <text x="90" y="232" class="subtitle">Red Horizon — Avant-Garde Luxury Ready-To-Wear</text>
+
+  <!-- Bottom Technical Spec Pills -->
+  <g transform="translate(88, 266)">
+    <rect x="0" y="0" width="144" height="30" fill="#121010" stroke="#c84b31" stroke-opacity="0.7" stroke-width="1"/>
+    <text x="72" y="19" text-anchor="middle" class="pill-text">THREE.JS WEBGL</text>
+
+    <rect x="158" y="0" width="176" height="30" fill="#121010" stroke="#f4efe8" stroke-opacity="0.22" stroke-width="1"/>
+    <text x="246" y="19" text-anchor="middle" class="pill-text">GSAP SCROLLTRIGGER</text>
+
+    <rect x="348" y="0" width="166" height="30" fill="#121010" stroke="#f4efe8" stroke-opacity="0.22" stroke-width="1"/>
+    <text x="431" y="19" text-anchor="middle" class="pill-text">LIVE CATALOG FILTER</text>
+
+    <rect x="528" y="0" width="154" height="30" fill="#121010" stroke="#b89166" stroke-opacity="0.55" stroke-width="1"/>
+    <text x="605" y="19" text-anchor="middle" class="pill-text">PERSISTENT BAG</text>
+  </g>
+
+  <!-- Outer Precision Border -->
+  <rect x="0.5" y="0.5" width="1279" height="359" rx="8" fill="none" stroke="#f4efe8" stroke-opacity="0.14" stroke-width="1"/>
+</svg>
