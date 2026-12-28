@@ -12,7 +12,7 @@ A responsive online-store front end for men's and women's fashion, built with **
 
 - **Men's and women's collections:** 8 products each (`men.html`, `women.html`), plus featured products and sale banners on the home page.
 - **Shopping cart** (`script.js`, `cart.html`): add products from the product cards, change quantities, remove items and see the total. A badge on the bag icon shows the number of items, and the cart is still there after closing the page.
-- **Product pages** (`sproduct.html`, `wsproduct.html`): one sample page for men and one for women, with a photo gallery you switch by clicking, a size list and a quantity field.
+- **Product pages** (`sproduct.html`, `wsproduct.html`): one sample page for men and one for women, with a photo gallery you switch by clicking, and an "Add to Cart" button that uses the chosen size and quantity.
 - **Sign-up form checks** (`checker.js`): name, 11-digit phone number, password length and matching passwords are checked in the browser.
 - **About and contact pages:** the contact page has a Google map and a message form layout.
 - **Responsive layout:** a menu button and adjusted layouts for tablets and phones, with short CSS entrance animations.
