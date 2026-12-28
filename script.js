@@ -24,14 +24,14 @@ const CartManager = {
         }
     },
     
-    addItem(product) {
+    addItem(product, quantity = 1) {
         let items = this.getItems();
         let existing = items.find(i => i.name === product.name);
         
         if (existing) {
-            existing.quantity += 1;
+            existing.quantity += quantity;
         } else {
-            items.push({...product, quantity: 1});
+            items.push({...product, quantity});
         }
         
         this.saveItems(items);
@@ -124,6 +124,33 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     });
+    
+    // Add to Cart button on the product pages
+    const detailButton = document.querySelector('.btn-add-cart');
+    if(detailButton) {
+        detailButton.addEventListener('click', () => {
+            const sizeEl = document.getElementById('size-select');
+            const quantity = Number(document.getElementById('quantity-input').value);
+            
+            if(sizeEl.selectedIndex === 0) {
+                alert('Please select a size.');
+                sizeEl.focus();
+                return;
+            }
+            if(!Number.isInteger(quantity) || quantity < 1) {
+                alert('Please enter a quantity of 1 or more.');
+                return;
+            }
+            
+            const details = document.getElementById('single-pro-det');
+            CartManager.addItem({
+                // The cart tells items apart by name, so each size gets its own line
+                name: `${details.querySelector('h4').innerText.trim()} (${sizeEl.value})`,
+                price: parseFloat(details.querySelector('h2').innerText.replace(/[^0-9.]/g, '')),
+                image: document.getElementById('MainImg').src
+            }, quantity);
+        });
+    }
     
     // If we are on the cart page
     if(document.querySelector('.cart-items')) {
