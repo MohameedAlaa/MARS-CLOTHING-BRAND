@@ -1,287 +1,364 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact &amp; Showroom — MARS Atelier</title>
-  <link rel="icon" type="image/png" href="img/logo.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us — MARS</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" />
+    <style>
+        /* ---- Contact Layout ---- */
+        #contact-details {
+            display: flex;
+            gap: 60px;
+            padding: 80px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            background: var(--bg-color);
+        }
+
+        /* ---- Info Panel ---- */
+        .contact-info {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .contact-info .eyebrow {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent-color);
+            margin-bottom: 12px;
+        }
+
+        .contact-info h2 {
+            font-size: 36px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+        }
+
+        .contact-info .sub {
+            font-size: 15px;
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 40px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .contact-item .icon-wrap {
+            width: 46px;
+            height: 46px;
+            background: var(--bg-alt);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 16px;
+            color: var(--accent-color);
+            transition: all var(--transition);
+        }
+
+        .contact-item:hover .icon-wrap {
+            background: var(--accent-color);
+            color: #fff;
+            border-color: var(--accent-color);
+        }
+
+        .contact-item .info-text strong {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 3px;
+            letter-spacing: 0.3px;
+        }
+
+        .contact-item .info-text span {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        /* Map */
+        .contact-map {
+            margin-top: 36px;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        .contact-map iframe {
+            width: 100%;
+            height: 220px;
+            display: block;
+            border: 0;
+        }
+
+        /* ---- Message Form ---- */
+        .contact-form-panel {
+            flex: 1.2;
+            min-width: 300px;
+            background: var(--bg-alt);
+            border-radius: 20px;
+            padding: 44px;
+            border: 1px solid var(--border-color);
+        }
+
+        .contact-form-panel .eyebrow {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+
+        .contact-form-panel h2 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+
+        .contact-form-panel .sub {
+            color: var(--text-light);
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .cf-group {
+            margin-bottom: 18px;
+        }
+
+        .cf-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .cf-group label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-main);
+            margin-bottom: 7px;
+        }
+
+        .cf-group input,
+        .cf-group textarea {
+            width: 100%;
+            padding: 13px 16px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 14px;
+            font-family: "Outfit", sans-serif;
+            color: var(--text-main);
+            background: var(--bg-color);
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .cf-group input:focus,
+        .cf-group textarea:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 4px rgba(239, 54, 54, 0.08);
+        }
+
+        .cf-group input::placeholder,
+        .cf-group textarea::placeholder {
+            color: #bbb;
+        }
+
+        .btn-send {
+            width: 100%;
+            padding: 15px;
+            background: var(--accent-color);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            font-family: "Outfit", sans-serif;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(239, 54, 54, 0.3);
+            margin-top: 8px;
+        }
+
+        .btn-send:hover {
+            background: var(--primary-color);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 900px) {
+            #contact-details { flex-direction: column; padding: 40px 30px; }
+            .contact-form-panel { padding: 30px 24px; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
 </head>
 <body>
-  <div id="announcement-bar" role="region" aria-label="Atelier announcements">
-    <div class="ticker-track">
-      <div class="ticker-group">
-        <span><span class="accent">CAIRO SHOWROOM</span> · SUN – THU · 10:00 – 20:00 EET</span>
-        <span class="sep" aria-hidden="true"></span>
-        <span>PRIVATE STYLING &amp; ARCHIVE INQUIRIES</span>
-        <span class="sep" aria-hidden="true"></span>
-        <span>COMPLIMENTARY COURIER SHIPPING OVER EGP 1,500</span>
-        <span class="sep" aria-hidden="true"></span>
-      </div>
-      <div class="ticker-group" aria-hidden="true">
-        <span><span class="accent">CAIRO SHOWROOM</span> · SUN – THU · 10:00 – 20:00 EET</span>
-        <span class="sep"></span>
-        <span>PRIVATE STYLING &amp; ARCHIVE INQUIRIES</span>
-        <span class="sep"></span>
-        <span>COMPLIMENTARY COURIER SHIPPING OVER EGP 1,500</span>
-        <span class="sep"></span>
-      </div>
-    </div>
-  </div>
+    <!-- Announcement Bar -->
+    <div id="announcement-bar">🔥 <span>SINGLES' DAY DEALS</span> — Save up to 20% on all orders &nbsp;|&nbsp; Free shipping on orders over EGP 500</div>
 
-  <header id="header">
-    <div class="header-inner">
-      <a href="index.html" class="brand-mark" aria-label="MARS Home">
-        <svg class="brand-emblem" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <circle cx="16" cy="16" r="6" fill="#c84b31"/>
-          <ellipse cx="16" cy="16" rx="14" ry="5.5" transform="rotate(-24 16 16)" stroke="#f4efe8" stroke-width="1.2"/>
-          <circle cx="27.5" cy="11.2" r="1.8" fill="#b89166"/>
-        </svg>
-        <span>
-          <span class="brand-wordmark">MARS</span>
-          <span class="brand-sub">Atelier Cairo</span>
-        </span>
-      </a>
-
-      <nav aria-label="Primary navigation">
-        <ul class="nav-primary">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="men.html">Men</a></li>
-          <li><a href="women.html">Women</a></li>
-          <li><a href="about.html">Atelier</a></li>
-          <li><a class="active" href="contact.html">Contact</a></li>
-        </ul>
-      </nav>
-
-      <div class="header-actions">
-        <a href="signin.html" class="nav-utility-link desktop-only">Account</a>
-        <a href="cart.html" class="bag-trigger" aria-label="Shopping Bag">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6 7h12l1 13H5L6 7z"/>
-            <path d="M9 7V5a3 3 0 0 1 6 0v2"/>
-          </svg>
-          <span class="bag-label">Bag</span>
-          <span class="bag-count is-empty">0</span>
-        </a>
-        <button type="button" class="mobile-menu-btn" onclick="toggleMenu()" aria-label="Open navigation menu">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 7h16M4 12h16M10 17h10"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop"></div>
-  <aside id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
-    <div>
-      <div class="mobile-drawer-head">
-        <span class="brand-wordmark">MARS</span>
-        <button type="button" class="drawer-close-btn" onclick="toggleMenu(false)" aria-label="Close navigation menu">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-            <path d="M18 6L6 18M6 6l12 12"/>
-          </svg>
-        </button>
-      </div>
-      <ul class="mobile-drawer-links">
-        <li><a href="index.html"><span>Home</span><span class="idx">01</span></a></li>
-        <li><a href="men.html"><span>Men's Archive</span><span class="idx">02</span></a></li>
-        <li><a href="women.html"><span>Women's Archive</span><span class="idx">03</span></a></li>
-        <li><a href="about.html"><span>The Atelier</span><span class="idx">04</span></a></li>
-        <li><a class="active" href="contact.html"><span>Contact</span><span class="idx">05</span></a></li>
-      </ul>
-    </div>
-    <div class="mobile-drawer-footer">
-      <a href="signin.html">Client Sign In →</a>
-      <a href="createNEW.html">Create Demo Account →</a>
-      <a href="cart.html">View Shopping Bag →</a>
-    </div>
-  </aside>
-
-  <main>
-    <section class="collection-hero">
-      <img class="collection-hero-bg" src="img/pexels-mikhail-nilov-8221376.jpg" alt="MARS Showroom Contact" data-parallax="8">
-      <div class="collection-hero-scrim"></div>
-      <div class="collection-hero-inner">
+    <section id="header">
+        <a href="index.html" class="logo-link"><img src="img/logo.png" width="90" class="logo" alt="MARS Logo"></a>
         <div>
-          <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <ul id="navbar">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="men.html">MEN</a></li>
+                <li><a href="women.html">WOMEN</a></li>
+                <li id="lg-bag"><a href="cart.html"><img src="img/shopping-bag-3049.png" width="25" alt="Cart"></a></li>
+                <div id="close" onclick="toggleMenu()"><i class="fas fa-times"></i></div>
+                <div id="Account">
+                    <ul>
+                        <li><a href="createNEW.html">Create An Account</a></li>
+                        <li><a href="signin.html">Sign In</a></li>
+                    </ul>
+                </div>
+            </ul>
+        </div>
+        <div id="mobil">
+            <a href="cart.html"><i class="fa fa-shopping-bag" aria-hidden="true"></i></a>
+            <i id="bar" class="fas fa-outdent" onclick="toggleMenu()"></i>
+        </div>
+    </section>
+
+    <section id="page-header">
+        <div class="breadcrumb">
             <a href="index.html">Home</a>
-            <span class="sep">/</span>
+            <span class="sep">›</span>
             <span>Contact</span>
-          </nav>
-          <h1>Atelier Concierge</h1>
-          <p>Reach our Cairo studio for sizing consultation, press pulls, or private showroom appointments.</p>
         </div>
-        <div class="collection-meta-badge">Cairo · Sun – Thu · 10:00 – 20:00</div>
-      </div>
+        <h1>Get In Touch</h1>
+        <p>We'd love to hear from you — reach out anytime.</p>
     </section>
 
-    <section class="editorial-section">
-      <div class="container">
-        <div class="contact-grid">
-          <div>
-            <span class="eyebrow">Direct Coordinates</span>
-            <h2 style="font-family:var(--font-editorial); font-size:clamp(34px, 4vw, 48px); font-weight:400; margin-top:12px;">Visit the Cairo Atelier</h2>
+    <section id="contact-details">
 
-            <div class="contact-detail-list">
-              <div class="contact-detail-item">
-                <span class="contact-icon-box" aria-hidden="true">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                    <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>
-                  </svg>
-                </span>
-                <div>
-                  <strong>Showroom Address</strong>
-                  <span>Cairo Governorate, Egypt · 30.0444° N, 31.2357° E</span>
-                </div>
-              </div>
+        <!-- Left: Info -->
+        <div class="contact-info">
+            <p class="eyebrow">Contact MARS</p>
+            <h2>Let's start a conversation.</h2>
+            <p class="sub">Have a question, a collaboration idea, or just want to say hi? Drop us a message — our team is ready to help.</p>
 
-              <div class="contact-detail-item">
-                <span class="contact-icon-box" aria-hidden="true">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                    <rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/>
-                  </svg>
-                </span>
-                <div>
-                  <strong>Atelier Desk</strong>
-                  <span>contact@marsclothing.eg</span>
+            <div class="contact-item">
+                <div class="icon-wrap"><i class="fas fa-map-marker-alt"></i></div>
+                <div class="info-text">
+                    <strong>Our Address</strong>
+                    <span>Cairo, Egypt</span>
                 </div>
-              </div>
-
-              <div class="contact-detail-item">
-                <span class="contact-icon-box" aria-hidden="true">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
-                  </svg>
-                </span>
-                <div>
-                  <strong>Concierge Line</strong>
-                  <span>+20 164 843 7645</span>
-                </div>
-              </div>
-
-              <div class="contact-detail-item">
-                <span class="contact-icon-box" aria-hidden="true">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                    <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
-                  </svg>
-                </span>
-                <div>
-                  <strong>Studio Hours</strong>
-                  <span>Sunday – Thursday: 10:00 AM – 8:00 PM (EET)</span>
-                </div>
-              </div>
             </div>
 
-            <div class="atelier-map-frame">
-              <iframe
-                title="Cairo Atelier Map"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d110502.61184962837!2d31.17606157200349!3d30.059611344072838!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14583fa60b21beeb%3A0x79dfb296e8423bba!2sCairo%2C%20Cairo%20Governorate!5e0!3m2!1sen!2seg!4v1733763719322!5m2!1sen!2seg"
-                allowfullscreen
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-              ></iframe>
+            <div class="contact-item">
+                <div class="icon-wrap"><i class="fas fa-envelope"></i></div>
+                <div class="info-text">
+                    <strong>Email Address</strong>
+                    <span>contact@marsclothing.eg</span>
+                </div>
             </div>
-          </div>
 
-          <div class="editorial-form-panel">
-            <span class="eyebrow">Send a Dispatch</span>
-            <h2>Write to the Studio</h2>
-            <p class="form-lead">Submit your sizing inquiry, collaboration brief, or press request. Client-side validation runs locally in this front-end showcase.</p>
+            <div class="contact-item">
+                <div class="icon-wrap"><i class="fas fa-phone-alt"></i></div>
+                <div class="info-text">
+                    <strong>Phone Number</strong>
+                    <span>+20 164 843 7645</span>
+                </div>
+            </div>
 
-            <form id="atelier-contact-form">
-              <div class="field-grid-2">
-                <div class="field-group">
-                  <label for="c-name">Your Name</label>
-                  <input type="text" id="c-name" placeholder="Layla Mansour" required>
+            <div class="contact-item">
+                <div class="icon-wrap"><i class="fas fa-clock"></i></div>
+                <div class="info-text">
+                    <strong>Business Hours</strong>
+                    <span>Sun – Thu: 10:00 AM – 8:00 PM</span>
                 </div>
-                <div class="field-group">
-                  <label for="c-email">Email Address</label>
-                  <input type="email" id="c-email" placeholder="client@domain.com" required>
-                </div>
-                <div class="field-group full">
-                  <label for="c-subject">Subject</label>
-                  <input type="text" id="c-subject" placeholder="Private styling / Garment inquiry">
-                </div>
-                <div class="field-group full">
-                  <label for="c-msg">Message</label>
-                  <textarea id="c-msg" rows="5" placeholder="Share garment SKU, size questions, or appointment details..." required></textarea>
-                </div>
-              </div>
+            </div>
 
-              <button type="submit" class="btn btn-primary" style="width:100%;">
-                <span>Send Studio Dispatch</span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </button>
+            <div class="contact-map">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d110502.61184962837!2d31.17606157200349!3d30.059611344072838!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14583fa60b21beeb%3A0x79dfb296e8423bba!2sCairo%2C%20Cairo%20Governorate!5e0!3m2!1sen!2seg!4v1733763719322!5m2!1sen!2seg" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
 
-              <div id="contact-form-status" class="form-status-box" role="status"></div>
+        <!-- Right: Form -->
+        <div class="contact-form-panel">
+            <p class="eyebrow">Send a Message</p>
+            <h2>We love to hear from you.</h2>
+            <p class="sub">Fill in the form and we'll get back to you within 24 hours.</p>
+
+            <form action="">
+                <div class="form-row">
+                    <div class="cf-group">
+                        <label for="c-name">Your Name</label>
+                        <input type="text" id="c-name" placeholder="John Doe" required>
+                    </div>
+                    <div class="cf-group">
+                        <label for="c-email">Email Address</label>
+                        <input type="email" id="c-email" placeholder="you@example.com" required>
+                    </div>
+                    <div class="cf-group full">
+                        <label for="c-subject">Subject</label>
+                        <input type="text" id="c-subject" placeholder="How can we help you?">
+                    </div>
+                    <div class="cf-group full">
+                        <label for="c-msg">Your Message</label>
+                        <textarea id="c-msg" rows="6" placeholder="Write your message here..."></textarea>
+                    </div>
+                    <div class="cf-group full">
+                        <button type="submit" class="btn-send">Send Message →</button>
+                    </div>
+                </div>
             </form>
-          </div>
         </div>
-      </div>
+
     </section>
-  </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="index.html" class="brand-mark">
-            <svg class="brand-emblem" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-              <circle cx="16" cy="16" r="6" fill="#c84b31"/>
-              <ellipse cx="16" cy="16" rx="14" ry="5.5" transform="rotate(-24 16 16)" stroke="#f4efe8" stroke-width="1.2"/>
-              <circle cx="27.5" cy="11.2" r="1.8" fill="#b89166"/>
-            </svg>
-            <span class="brand-wordmark">MARS</span>
-          </a>
-          <p>Avant-garde minimalist apparel crafted in Cairo. Sculpted proportions, dense natural textiles, and dark planetary restraint.</p>
-          <div class="footer-coords">30.0444° N · 31.2357° E · CAIRO, EGYPT</div>
-        </div>
-
+    <footer class="section-p1">
         <div class="footer-col">
-          <h4>Collections</h4>
-          <ul>
-            <li><a href="men.html">Men's Archive (08)</a></li>
-            <li><a href="women.html">Women's Archive (08)</a></li>
-            <li><a href="sproduct.html?id=m-01">Signature Polo Knit</a></li>
-            <li><a href="wsproduct.html?id=w-01">Wide Twill Trousers</a></li>
-          </ul>
+            <img class="logo" src="img/logo.png" width="65" alt="Company Logo">
+            <p style="font-size:13px; margin-top:15px;">MARS &mdash; Fashion for the bold.</p>
         </div>
-
         <div class="footer-col">
-          <h4>Maison</h4>
-          <ul>
-            <li><a href="about.html">About the Atelier</a></li>
-            <li><a href="contact.html">Contact &amp; Showroom</a></li>
-            <li><a href="index.html#featured-archive">Featured Silhouettes</a></li>
-            <li><a href="index.html#editorial-campaign">AW26 Campaign</a></li>
-          </ul>
+            <h4>About Us</h4>
+            <ul>
+                <li><a href="about.html">Who We Are</a></li>
+                <li><a href="contact.html">Contact Information</a></li>
+                <li><a href="#">Shipping &amp; Delivery</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+            </ul>
         </div>
-
         <div class="footer-col">
-          <h4>Client Services</h4>
-          <ul>
-            <li><a href="cart.html">Shopping Bag</a></li>
-            <li><a href="signin.html">Client Sign In (Demo)</a></li>
-            <li><a href="createNEW.html">Create Account (Demo)</a></li>
-            <li><a href="contact.html">Shipping &amp; Inquiries</a></li>
-          </ul>
+            <h4>Customer Service</h4>
+            <ul>
+                <li><a href="signin.html">Login to Account</a></li>
+                <li><a href="cart.html">Shopping Cart</a></li>
+                <li><a href="#">Wishlist</a></li>
+                <li><a href="#">Order Tracking</a></li>
+            </ul>
         </div>
-      </div>
+        <div class="copyright">&copy; 2025 MARS. All rights reserved.</div>
+    </footer>
 
-      <div class="footer-bottom">
-        <span>&copy; 2026 MARS ATELIER. ALL RIGHTS RESERVED.</span>
-        <span>RED HORIZON · STATIC FRONT-END SHOWCASE</span>
-      </div>
-    </div>
-  </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
-  <script src="script.js" defer></script>
-  <script src="mars-motion.js" defer></script>
+<script src="script.js"></script>
 </body>
 </html>

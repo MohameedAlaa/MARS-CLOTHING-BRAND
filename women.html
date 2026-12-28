@@ -1,246 +1,175 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Women's Archive — MARS Atelier</title>
-  <meta name="description" content="Explore MARS Women's Winter Archive — architectural twill tailoring, bouclé jackets, liquid satin eveningwear, and sculpted knit sets.">
-  <link rel="icon" type="image/png" href="img/logo.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>MARS: Women's Collection</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" />
 </head>
+
 <body>
-  <div id="announcement-bar" role="region" aria-label="Atelier announcements">
-    <div class="ticker-track">
-      <div class="ticker-group">
-        <span><span class="accent">WOMEN'S ARCHIVE</span> · 08 WINTER SILHOUETTES AVAILABLE</span>
-        <span class="sep" aria-hidden="true"></span>
-        <span>COMPLIMENTARY COURIER SHIPPING OVER EGP 1,500</span>
-        <span class="sep" aria-hidden="true"></span>
-        <span>LIVE SEARCH, CATEGORY FILTERING &amp; SORTING ENABLED</span>
-        <span class="sep" aria-hidden="true"></span>
-        <span>USE DEMO CODE <span class="accent">MARS10</span> IN BAG</span>
-        <span class="sep" aria-hidden="true"></span>
-      </div>
-      <div class="ticker-group" aria-hidden="true">
-        <span><span class="accent">WOMEN'S ARCHIVE</span> · 08 WINTER SILHOUETTES AVAILABLE</span>
-        <span class="sep"></span>
-        <span>COMPLIMENTARY COURIER SHIPPING OVER EGP 1,500</span>
-        <span class="sep"></span>
-        <span>LIVE SEARCH, CATEGORY FILTERING &amp; SORTING ENABLED</span>
-        <span class="sep"></span>
-        <span>USE DEMO CODE <span class="accent">MARS10</span> IN BAG</span>
-        <span class="sep"></span>
-      </div>
-    </div>
-  </div>
+    <!-- Announcement Bar -->
+    <div id="announcement-bar">🔥 <span>WOMEN'S EDIT</span> — New arrivals from the Winter Collection &nbsp;|&nbsp; Free shipping over EGP 500</div>
 
-  <header id="header">
-    <div class="header-inner">
-      <a href="index.html" class="brand-mark" aria-label="MARS Home">
-        <svg class="brand-emblem" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <circle cx="16" cy="16" r="6" fill="#c84b31"/>
-          <ellipse cx="16" cy="16" rx="14" ry="5.5" transform="rotate(-24 16 16)" stroke="#f4efe8" stroke-width="1.2"/>
-          <circle cx="27.5" cy="11.2" r="1.8" fill="#b89166"/>
-        </svg>
-        <span>
-          <span class="brand-wordmark">MARS</span>
-          <span class="brand-sub">Atelier Cairo</span>
-        </span>
-      </a>
-
-      <nav aria-label="Primary navigation">
-        <ul class="nav-primary">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="men.html">Men</a></li>
-          <li><a class="active" href="women.html">Women</a></li>
-          <li><a href="about.html">Atelier</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </nav>
-
-      <div class="header-actions">
-        <a href="signin.html" class="nav-utility-link desktop-only">Account</a>
-        <a href="cart.html" class="bag-trigger" aria-label="Shopping Bag">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6 7h12l1 13H5L6 7z"/>
-            <path d="M9 7V5a3 3 0 0 1 6 0v2"/>
-          </svg>
-          <span class="bag-label">Bag</span>
-          <span class="bag-count is-empty">0</span>
-        </a>
-        <button type="button" class="mobile-menu-btn" onclick="toggleMenu()" aria-label="Open navigation menu">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 7h16M4 12h16M10 17h10"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop"></div>
-  <aside id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
-    <div>
-      <div class="mobile-drawer-head">
-        <span class="brand-wordmark">MARS</span>
-        <button type="button" class="drawer-close-btn" onclick="toggleMenu(false)" aria-label="Close navigation menu">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-            <path d="M18 6L6 18M6 6l12 12"/>
-          </svg>
-        </button>
-      </div>
-      <ul class="mobile-drawer-links">
-        <li><a href="index.html"><span>Home</span><span class="idx">01</span></a></li>
-        <li><a href="men.html"><span>Men's Archive</span><span class="idx">02</span></a></li>
-        <li><a class="active" href="women.html"><span>Women's Archive</span><span class="idx">03</span></a></li>
-        <li><a href="about.html"><span>The Atelier</span><span class="idx">04</span></a></li>
-        <li><a href="contact.html"><span>Contact</span><span class="idx">05</span></a></li>
-      </ul>
-    </div>
-    <div class="mobile-drawer-footer">
-      <a href="signin.html">Client Sign In →</a>
-      <a href="createNEW.html">Create Demo Account →</a>
-      <a href="cart.html">View Shopping Bag →</a>
-    </div>
-  </aside>
-
-  <main>
-    <!-- Collection Hero Banner -->
-    <section class="collection-hero">
-      <img class="collection-hero-bg" src="img/banner/pexels-cottonbro-5839959.jpg" alt="MARS Women's Winter Campaign" data-parallax="8">
-      <div class="collection-hero-scrim"></div>
-      <div class="collection-hero-inner">
+    <section id="header">
+        <a href="index.html" class="logo-link"><img src="img/logo.png" width="90" class="logo" alt="MARS Logo"></a>
         <div>
-          <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <ul id="navbar">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="men.html">MEN</a></li>
+                <li><a class="active" href="women.html">WOMEN</a></li>
+                <li id="lg-bag"><a href="cart.html"><img src="img/shopping-bag-3049.png" width="25" alt="Cart"></a></li>
+                <div id="close" onclick="toggleMenu()">
+                    <i class="fas fa-times"></i>
+                </div>
+                <div id="Account">
+                    <ul>
+                        <li><a href="createNEW.html">Create An Account</a></li>
+                        <li><a href="signin.html">Sign In</a></li>
+                    </ul>
+                </div>
+            </ul>
+        </div>
+        <div id="mobil">
+            <a href="cart.html"><i class="fa fa-shopping-bag" aria-hidden="true"></i></a>
+            <i id="bar" class="fas fa-outdent" onclick="toggleMenu()"></i>
+        </div>
+    </section>
+
+    <section id="page-header">
+        <div class="breadcrumb">
             <a href="index.html">Home</a>
-            <span class="sep">/</span>
-            <span>Women's Archive</span>
-          </nav>
-          <h1>Women's Collection</h1>
-          <p>Fluid architectural tailoring, bouclé tweed outerwear, draped satin evening silhouettes, and structured double-faced knitwear.</p>
+            <span class="sep">›</span>
+            <span>Women</span>
         </div>
-        <div class="collection-meta-badge">AW26 · Division 02 · 08 Pieces</div>
-      </div>
+        <h1>Women's Collection</h1>
+        <p>Elegance meets edge — curated for the bold woman. Winter 2025</p>
     </section>
 
-    <!-- Working Client-Side Search, Category Pills & Price Sort Toolbar -->
-    <section class="catalog-toolbar-section" aria-label="Catalog filters">
-      <div class="container">
-        <div class="catalog-toolbar">
-          <div class="catalog-controls-top">
-            <div class="search-field">
-              <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="11" cy="11" r="7"/>
-                <path d="M20 20l-3.5-3.5"/>
-              </svg>
-              <label for="catalog-search" class="sr-only">Search women's pieces</label>
-              <input
-                type="search"
-                id="catalog-search"
-                placeholder="Search silhouettes, fabrics, colors, or SKU..."
-                autocomplete="off"
-              >
-              <button type="button" id="catalog-search-clear" class="search-clear-btn" aria-label="Clear search">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <path d="M18 6L6 18M6 6l12 12"/>
-                </svg>
-              </button>
+    <section id="prodact1" class="section-p1">
+        <h2>Featured Products</h2>
+        <h4>Winter Collection</h4>
+        <div class="main-contenar">
+
+            <div class="pro animate-fadeInUp" onclick="window.location.href='wsproduct.html'">
+                <img src="img/women-pro/wp1/EID-0eda9be8b290dabc4ec2d9f0d1f83f37f2876109.jpeg" width="200" alt="Wide twill trousers">
+                <div class="des">
+                    <span>MARS</span>
+                    <h5>Wide twill trousers</h5>
+                    <h4>EGP 1,300.00</h4>
+                    <div class="cart"><a href="#"><img src="img/Products/pngegg.png" width="25" alt="Add to cart"></a></div>
+                </div>
             </div>
 
-            <div class="sort-controls">
-              <span id="catalog-results-count" class="results-count">Showing 8 of 8 pieces</span>
-              <label for="catalog-sort" class="sr-only">Sort products</label>
-              <select id="catalog-sort" class="sort-select">
-                <option value="featured">Sort: Editorial Order</option>
-                <option value="price-asc">Price: Low to High</option>
-                <option value="price-desc">Price: High to Low</option>
-                <option value="name-asc">Name: A — Z</option>
-              </select>
+            <div class="pro animate-fadeInUp">
+                <img src="img/women-pro/wp2/EID-98e1ba3fbee5f9f52eccc8853dfc7e3cf13c687c.jpeg" width="200" alt="">
+                <div class="des">
+                    <span>MARS</span>
+                    <h5>Slim Fit polo-neck jumper</h5>
+                    <h4>EGP 1,499.00</h4>
+                    <div class="cart"><a href="#"><img src="img/Products/pngegg.png" width="25" alt="Add to cart"></a></div>
+                </div>
             </div>
-          </div>
 
-          <div id="catalog-filter-pills" class="filter-pills-row" role="group" aria-label="Filter by category">
-            <!-- Populated dynamically by script.js -->
-          </div>
+            <div class="pro animate-fadeInUp">
+                <img src="img/women-pro/wp3/EID-477333f65a0d356d03f0c41ed3a42b8c8da2cbfb.jpeg" width="200" alt="">
+                <div class="des">
+                    <span>MARS</span>
+                    <h5>Fine-knit ribbed turtleneck</h5>
+                    <h4>EGP 1,499.00</h4>
+                    <div class="cart"><a href="#"><img src="img/Products/pngegg.png" width="25" alt="Add to cart"></a></div>
+                </div>
+            </div>
+
+            <div class="pro animate-fadeInUp">
+                <img src="img/women-pro/wp4/EID-c3f94d78bc0dfa19ec99fe35b8a77de4ceb1cd2e.jpeg" width="200" alt="">
+                <div class="des">
+                    <span>MARS</span>
+                    <h5>Slim Fit Fine-knit jumper</h5>
+                    <h4>EGP 1,499.00</h4>
+                    <div class="cart"><a href="#"><img src="img/Products/pngegg.png" width="25" alt="Add to cart"></a></div>
+                </div>
+            </div>
+
+            <div class="pro animate-fadeInUp">
+                <img src="img/women-pro/wp5/EID-51f83918bd2726a83964e5206a9b2f738e136227.jpeg" width="200" alt="">
+                <div class="des">
+                    <span>MARS</span>
+                    <h5>Printed zip sweatshirt</h5>
+                    <h4>EGP 2,190.00</h4>
+                    <div class="cart"><a href="#"><img src="img/Products/pngegg.png" width="25" alt="Add to cart"></a></div>
+                </div>
+            </div>
+
+            <div class="pro animate-fadeInUp">
+                <img src="img/women-pro/wp6/EID-1edf1918236a75d271a5ed631635d58120dfdd66.jpeg" width="200" alt="">
+                <div class="des">
+                    <span>MARS</span>
+                    <h5>Colour block cargo jeans</h5>
+                    <h4>EGP 2,990.00</h4>
+                    <div class="cart"><a href="#"><img src="img/Products/pngegg.png" width="25" alt="Add to cart"></a></div>
+                </div>
+            </div>
+
+            <div class="pro animate-fadeInUp">
+                <img src="img/women-pro/wp7/EID-036af9fbec704445a959867f3fef7c9d2fddec25.jpeg" width="200" alt="">
+                <div class="des">
+                    <span>MARS</span>
+                    <h5>Zip oversize sweatshirt</h5>
+                    <h4>EGP 2,190.00</h4>
+                    <div class="cart"><a href="#"><img src="img/Products/pngegg.png" width="25" alt="Add to cart"></a></div>
+                </div>
+            </div>
+
+            <div class="pro animate-fadeInUp">
+                <img src="img/women-pro/wp8/EID-9e5709604965c4ae47b623d6befa8b49b7ca1474.jpeg" width="200" alt="">
+                <div class="des">
+                    <span>MARS</span>
+                    <h5>Faux leather oversize jacket</h5>
+                    <h4>EGP 3,990.00</h4>
+                    <div class="cart"><a href="#"><img src="img/Products/pngegg.png" width="25" alt="Add to cart"></a></div>
+                </div>
+            </div>
+
         </div>
-      </div>
     </section>
 
-    <!-- Product Grid -->
-    <section class="catalog-grid-section">
-      <div class="container">
-        <div id="collection-products-grid" class="product-grid" data-gender="women" data-stagger-grid>
-          <!-- Hydrated from catalog.js (w-01..w-08) -->
-        </div>
-
-        <div class="archive-end-cap">
-          <span>END OF WOMEN'S AW26 DROP · ARCHIVE 01 — 08</span>
-          <a href="men.html" class="section-aside-link">Explore Men's Archive →</a>
-        </div>
-      </div>
+    <section id="pagination">
+        <a href="#" class="active">1</a>
+        <a href="#">2</a>
+        <a href="#"><i class="fas fa-long-arrow-alt-right"></i></a>
     </section>
-  </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="index.html" class="brand-mark">
-            <svg class="brand-emblem" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-              <circle cx="16" cy="16" r="6" fill="#c84b31"/>
-              <ellipse cx="16" cy="16" rx="14" ry="5.5" transform="rotate(-24 16 16)" stroke="#f4efe8" stroke-width="1.2"/>
-              <circle cx="27.5" cy="11.2" r="1.8" fill="#b89166"/>
-            </svg>
-            <span class="brand-wordmark">MARS</span>
-          </a>
-          <p>Avant-garde minimalist apparel crafted in Cairo. Sculpted proportions, dense natural textiles, and dark planetary restraint.</p>
-          <div class="footer-coords">30.0444° N · 31.2357° E · CAIRO, EGYPT</div>
-        </div>
-
+    <footer class="section-p1">
         <div class="footer-col">
-          <h4>Collections</h4>
-          <ul>
-            <li><a href="men.html">Men's Archive (08)</a></li>
-            <li><a href="women.html">Women's Archive (08)</a></li>
-            <li><a href="sproduct.html?id=m-01">Signature Polo Knit</a></li>
-            <li><a href="wsproduct.html?id=w-01">Wide Twill Trousers</a></li>
-          </ul>
+            <img class="logo" src="img/logo.png" width="65" alt="Company Logo">
+            <p style="font-size:13px; margin-top:15px;">MARS &mdash; Fashion for the bold. Men &amp; Women collections crafted with care.</p>
         </div>
-
         <div class="footer-col">
-          <h4>Maison</h4>
-          <ul>
-            <li><a href="about.html">About the Atelier</a></li>
-            <li><a href="contact.html">Contact &amp; Showroom</a></li>
-            <li><a href="index.html#featured-archive">Featured Silhouettes</a></li>
-            <li><a href="index.html#editorial-campaign">AW26 Campaign</a></li>
-          </ul>
+            <h4>About Us</h4>
+            <ul>
+                <li><a href="about.html">Who We Are</a></li>
+                <li><a href="contact.html">Contact Information</a></li>
+                <li><a href="#">Shipping &amp; Delivery</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms &amp; Conditions</a></li>
+            </ul>
         </div>
-
         <div class="footer-col">
-          <h4>Client Services</h4>
-          <ul>
-            <li><a href="cart.html">Shopping Bag</a></li>
-            <li><a href="signin.html">Client Sign In (Demo)</a></li>
-            <li><a href="createNEW.html">Create Account (Demo)</a></li>
-            <li><a href="contact.html">Shipping &amp; Inquiries</a></li>
-          </ul>
+            <h4>Customer Service</h4>
+            <ul>
+                <li><a href="signin.html">Login to Account</a></li>
+                <li><a href="cart.html">Shopping Cart</a></li>
+                <li><a href="#">Wishlist</a></li>
+                <li><a href="#">Order Tracking</a></li>
+            </ul>
         </div>
-      </div>
+        <div class="copyright">&copy; 2025 MARS. All rights reserved.</div>
+    </footer>
 
-      <div class="footer-bottom">
-        <span>&copy; 2026 MARS ATELIER. ALL RIGHTS RESERVED.</span>
-        <span>RED HORIZON · STATIC FRONT-END SHOWCASE</span>
-      </div>
-    </div>
-  </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
-  <script src="catalog.js" defer></script>
-  <script src="script.js" defer></script>
-  <script src="mars-motion.js" defer></script>
+<script src="script.js"></script>
 </body>
 </html>

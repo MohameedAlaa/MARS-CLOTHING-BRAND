@@ -1,370 +1,228 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MARS — Red Horizon Luxury Atelier</title>
-  <meta name="description" content="MARS Atelier — Avant-garde luxury streetwear and minimalist winter tailoring for Men and Women.">
-  <link rel="icon" type="image/png" href="img/logo.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>MARS: THE ONLINE SHOPPING FOR MEN & WOMEN </title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" />
 </head>
+
 <body>
-  <!-- Smooth Announcement Ticker -->
-  <div id="announcement-bar" role="region" aria-label="Atelier announcements">
-    <div class="ticker-track">
-      <div class="ticker-group">
-        <span><span class="accent">AW26 RED HORIZON</span> ARCHIVE NOW LIVE</span>
-        <span class="sep" aria-hidden="true"></span>
-        <span>COMPLIMENTARY COURIER SHIPPING OVER EGP 1,500</span>
-        <span class="sep" aria-hidden="true"></span>
-        <span>USE DEMO CODE <span class="accent">MARS10</span> IN BAG FOR 10% PRIVILEGE</span>
-        <span class="sep" aria-hidden="true"></span>
-        <span>CAIRO ATELIER · 30.0444° N / 31.2357° E</span>
-        <span class="sep" aria-hidden="true"></span>
-      </div>
-      <div class="ticker-group" aria-hidden="true">
-        <span><span class="accent">AW26 RED HORIZON</span> ARCHIVE NOW LIVE</span>
-        <span class="sep"></span>
-        <span>COMPLIMENTARY COURIER SHIPPING OVER EGP 1,500</span>
-        <span class="sep"></span>
-        <span>USE DEMO CODE <span class="accent">MARS10</span> IN BAG FOR 10% PRIVILEGE</span>
-        <span class="sep"></span>
-        <span>CAIRO ATELIER · 30.0444° N / 31.2357° E</span>
-        <span class="sep"></span>
-      </div>
-    </div>
-  </div>
+    <!-- Announcement Bar -->
+    <div id="announcement-bar">🔥 <span>SINGLES' DAY DEALS</span> — Save up to 20% on all orders &nbsp;|&nbsp; Free shipping on orders over EGP 500</div>
 
-  <!-- Editorial Header -->
-  <header id="header">
-    <div class="header-inner">
-      <a href="index.html" class="brand-mark" aria-label="MARS Home">
-        <svg class="brand-emblem" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <circle cx="16" cy="16" r="6" fill="#c84b31"/>
-          <ellipse cx="16" cy="16" rx="14" ry="5.5" transform="rotate(-24 16 16)" stroke="#f4efe8" stroke-width="1.2"/>
-          <circle cx="27.5" cy="11.2" r="1.8" fill="#b89166"/>
-        </svg>
-        <span>
-          <span class="brand-wordmark">MARS</span>
-          <span class="brand-sub">Atelier Cairo</span>
-        </span>
-      </a>
+    <section id="header">
 
-      <nav aria-label="Primary navigation">
-        <ul class="nav-primary">
-          <li><a class="active" href="index.html">Home</a></li>
-          <li><a href="men.html">Men</a></li>
-          <li><a href="women.html">Women</a></li>
-          <li><a href="about.html">Atelier</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </nav>
+        <a href="index.html" class="logo-link"><img src="img/logo.png" width="90" class="logo" alt=""></a>
 
-      <div class="header-actions">
-        <a href="signin.html" class="nav-utility-link desktop-only">Account</a>
-        <a href="cart.html" class="bag-trigger" aria-label="Shopping Bag">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6 7h12l1 13H5L6 7z"/>
-            <path d="M9 7V5a3 3 0 0 1 6 0v2"/>
-          </svg>
-          <span class="bag-label">Bag</span>
-          <span class="bag-count is-empty">0</span>
-        </a>
-        <button type="button" class="mobile-menu-btn" onclick="toggleMenu()" aria-label="Open navigation menu">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 7h16M4 12h16M10 17h10"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </header>
+        <div>
+            <ul id="navbar">
 
-  <!-- Mobile Navigation Drawer -->
-  <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop"></div>
-  <aside id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
-    <div>
-      <div class="mobile-drawer-head">
-        <span class="brand-wordmark">MARS</span>
-        <button type="button" class="drawer-close-btn" onclick="toggleMenu(false)" aria-label="Close navigation menu">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-            <path d="M18 6L6 18M6 6l12 12"/>
-          </svg>
-        </button>
-      </div>
-      <ul class="mobile-drawer-links">
-        <li><a class="active" href="index.html"><span>Home</span><span class="idx">01</span></a></li>
-        <li><a href="men.html"><span>Men's Archive</span><span class="idx">02</span></a></li>
-        <li><a href="women.html"><span>Women's Archive</span><span class="idx">03</span></a></li>
-        <li><a href="about.html"><span>The Atelier</span><span class="idx">04</span></a></li>
-        <li><a href="contact.html"><span>Contact</span><span class="idx">05</span></a></li>
-      </ul>
-    </div>
-    <div class="mobile-drawer-footer">
-      <a href="signin.html">Client Sign In →</a>
-      <a href="createNEW.html">Create Demo Account →</a>
-      <a href="cart.html">View Shopping Bag →</a>
-    </div>
-  </aside>
+                <li><a class="active" href="index.html">HOME</a></li>
 
-  <main>
-    <!-- THREE.JS INTERACTIVE WEBGL HERO -->
-    <section id="hero-atelier">
-      <canvas id="mars-canvas" aria-hidden="true"></canvas>
-      <div class="hero-atmosphere-vignette" aria-hidden="true"></div>
+                <li><a href="men.html">MEN</a></li>
+                <li><a href="women.html">WOMEN</a></li>
+                <li id="lg-bag"><a href="cart.html"><img src="img/shopping-bag-3049.png" width="25" alt=""></a></li>
 
-      <div class="hero-top-meta">
-        <div class="hero-telemetry">
-          <span class="pulse-dot" aria-hidden="true"></span>
-          <span>AW26 · Red Horizon Archive</span>
-        </div>
-        <span>Obsidian / Vermilion / Bone · 16 Silhouettes</span>
-      </div>
-
-      <div class="hero-stage">
-        <div class="hero-headline-wrap">
-          <span class="eyebrow hero-reveal-fade">Avant-Garde Ready-To-Wear</span>
-          <h1 class="hero-wordmark-giant">
-            <span class="mask-line"><span class="hero-reveal-line">MARS<span class="accent-dot">.</span></span></span>
-          </h1>
-          <p class="hero-editorial-sub">
-            <span class="mask-line"><span class="hero-reveal-line">Sculptural tailoring forged for the <em>Red Horizon</em></span></span>
-          </p>
-          <p class="hero-copy hero-reveal-fade">
-            Heavyweight monochrome knitwear, architectural suiting, and brutalist desert outerwear crafted in limited seasonal runs between Cairo and the planetary frontier.
-          </p>
-          <div class="hero-cta-row hero-reveal-fade">
-            <a href="men.html" class="btn btn-primary">
-              <span>Explore Men</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <a href="women.html" class="btn btn-ghost">
-              <span>Explore Women</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-          </div>
-        </div>
-
-        <figure class="hero-editorial-plate">
-          <div class="hero-plate-media">
-            <img src="img/pexels-cottonbro-5119917.jpg" alt="MARS AW26 Desert Trench Campaign Look 01">
-          </div>
-          <figcaption class="hero-plate-caption">
-            <strong>Look 01 · Barren Dunes</strong>
-            <span>AW26 Campaign</span>
-          </figcaption>
-        </figure>
-      </div>
-
-      <div class="hero-bottom-bar">
-        <div class="hero-stats">
-          <span><strong>08</strong> Men's Pieces</span>
-          <span><strong>08</strong> Women's Pieces</span>
-          <span><strong>WEBGL</strong> Interactive Dust Field</span>
-        </div>
-        <a href="#departments" class="scroll-cue">
-          <span>Scroll Archive</span>
-          <span class="scroll-cue-line" aria-hidden="true"></span>
-        </a>
-      </div>
-    </section>
-
-    <!-- DUAL DEPARTMENT EDITORIAL PLATES -->
-    <section id="departments" class="editorial-section">
-      <div class="container">
-        <div class="section-header-bar" data-reveal="up">
-          <div class="section-title-group">
-            <span class="eyebrow">01 / Curated Divisions</span>
-            <h2>Two worlds, one <em>monolithic</em> grammar</h2>
-          </div>
-          <a href="#featured-archive" class="section-aside-link">Jump to Featured Pieces ↓</a>
-        </div>
-
-        <div class="department-split" data-stagger-grid>
-          <a href="men.html" class="dept-plate">
-            <img src="img/banner/pexels-cottonbro-7026766.jpg" alt="MARS Men's Winter Collection" data-parallax="4">
-            <div class="dept-plate-scrim"></div>
-            <div class="dept-plate-content">
-              <span class="dept-plate-tag">Division 01 · 08 Garments</span>
-              <div class="dept-plate-bottom">
-                <div>
-                  <h3>Men's Archive</h3>
-                  <p>Fine merino knits, 480 GSM fleece, panelled cargo denim &amp; matte leather outerwear.</p>
+                <div id="close" onclick="toggleMenu()">
+                    <i class="fas fa-times"></i>
                 </div>
-                <span class="dept-arrow" aria-hidden="true">↗</span>
-              </div>
-            </div>
-          </a>
-
-          <a href="women.html" class="dept-plate">
-            <img src="img/banner/pexels-cottonbro-5839959.jpg" alt="MARS Women's Winter Collection" data-parallax="4">
-            <div class="dept-plate-scrim"></div>
-            <div class="dept-plate-content">
-              <span class="dept-plate-tag">Division 02 · 08 Garments</span>
-              <div class="dept-plate-bottom">
-                <div>
-                  <h3>Women's Archive</h3>
-                  <p>Architectural wide-leg tailoring, bouclé jackets, liquid satin &amp; sculpted knitwear.</p>
+                <div id="Account">
+                    <ul>
+                        <li><a href="createNEW.html">Create An Account</a></li>
+                        <li><a href="signin.html">Sign In</a></li>
+                    </ul>
                 </div>
-                <span class="dept-arrow" aria-hidden="true">↗</span>
-              </div>
-            </div>
-          </a>
+            </ul>
         </div>
-      </div>
+
+        <div id="mobil">
+            <a href="cart.html"><i class="fa fa-shopping-bag" aria-hidden="true"></i></a>
+            <i id="bar" class="fas fa-outdent" onclick="toggleMenu()"></i>
+        </div>
+
+
+
+
     </section>
 
-    <!-- FEATURED WINTER ARCHIVE (HYDRATED FROM catalog.js) -->
-    <section id="featured-archive" class="editorial-section">
-      <div class="container">
-        <div class="section-header-bar" data-reveal="up">
-          <div class="section-title-group">
-            <span class="eyebrow">02 / Featured Selection</span>
-            <h2>Winter Archive <em>Key Silhouettes</em></h2>
-          </div>
-          <div style="display:flex; gap:20px; flex-wrap:wrap;">
-            <a href="men.html" class="section-aside-link">All Men →</a>
-            <a href="women.html" class="section-aside-link">All Women →</a>
-          </div>
-        </div>
-
-        <div id="featured-products-grid" class="product-grid" data-stagger-grid>
-          <!-- Hydrated by script.js from MARS_CATALOG -->
-        </div>
-      </div>
+    <section id="hero">
+        <h4>SINGLES' DAY PRE-DEALS ARE ON</h4>
+        <h2>SUPER DEALS</h2>
+        <h1>ON ALL PRODUCT </h1>
+        <p>SAVE TO MORE THAN 20%</p>
+        <button> <a href="shop.html">SHOPPING NOW</a> </button>
     </section>
 
-    <!-- FULL-BLEED EDITORIAL CAMPAIGN -->
-    <section id="editorial-campaign" class="campaign-fullbleed">
-      <img class="campaign-bg" src="img/pexels-mikhail-nilov-8221376.jpg" alt="MARS Red Horizon Iron Quarry Editorial" data-parallax="10">
-      <div class="campaign-scrim"></div>
-      <div class="campaign-inner">
-        <div class="campaign-content" data-reveal="up">
-          <span class="eyebrow">03 / Campaign Film Still</span>
-          <h2>Engineered for <em>stark terrain</em> and late nights.</h2>
-          <p>
-            Every silhouette in the Red Horizon series balances crisp architectural structure with raw desert tonality — volcanic charcoal, bleached bone, iron rust, and heavy brushed cotton built to outlast seasonal trends.
-          </p>
-          <div class="hero-cta-row">
-            <a href="about.html" class="btn btn-bone">
-              <span>Read Atelier Manifesto</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <a href="women.html" class="btn btn-ghost">
-              <span>Shop Women's Edit</span>
-            </a>
-          </div>
+    <section id="prodact1" class="section-p1">
+        <h2>Featured Products</h2>
+        <h4>(for the winter collection)</h4>
+        <div class="main-contenar">
+            <div class="pro">
+                <img src="img/Products/p1/EID-10723afd15da64c41d027590fb6d72f6b807c161.jpg" width="200" alt="">
+                <div class="des">
+                    <span>MARS</span>
+                    <h5>Slim Fit Fine-knit polo-neck jumper</h5>
+                    <h4>EGP 1499.00</h4>
+                    <div class="cart"><a href="#"><img src="img/Products/pngegg.png" width="25" alt=""></a></div>
+                </div>
+            </div>
+
+            <div class="pro">
+                <img src="img/Products/p2/EID-b0924d6f482199c43f36c23b09a0e674f6bb3df1.webp" width="200" alt="">
+
+                <div class="des">
+                    <span>MARS</span>
+                    <h5>Slim Fit Fine-knit polo-neck jumper</h5>
+                    <h4>EGP 1499.00</h4>
+                    <div class="cart"><a href="#"><img src="img/Products/pngegg.png" width="25" alt=""></a></div>
+                </div>
+            </div>
+
+            <div class="pro">
+                <img src="img/Products/p3/EID-ffe8e4d63fe61086ef9149c4f0f56b2e2ee61302.jpeg" width="200" alt="">
+
+                <div class="des">
+                    <span>MARS</span>
+                    <h5>Slim Fit Fine-knit polo-neck jumper</h5>
+                    <h4>EGP 1499.00</h4>
+                    <div class="cart"><a href="#"><img src="img/Products/pngegg.png" width="25" alt=""></a></div>
+                </div>
+            </div>
+
+            <div class="pro">
+                <img src="img/Products/p4/EID-71496f3914a09564f7163f866286c6bc7ce392a2.jpeg" width="200" alt="">
+
+                <div class="des">
+                    <span>MARS</span>
+                    <h5>Slim Fit Fine-knit polo-neck jumper</h5>
+                    <h4>EGP 1499.00</h4>
+                    <div class="cart"><a href="#"><img src="img/Products/pngegg.png" width="25" alt=""></a></div>
+                </div>
+            </div>
+
+            <div class="pro" onclick="window.location.href='wsproduct.html'">
+                <img src="img/women-pro/wp1/EID-0eda9be8b290dabc4ec2d9f0d1f83f37f2876109.jpeg" width="200" alt="">
+                <div class="des">
+                    <span>MARS</span>
+                    <h5>Wide twill trousers</h5>
+                    <h4>EGP 1300.00</h4>
+                    <div class="cart"><a href="#"><img src="img/Products/pngegg.png" width="25" alt=""></a></div>
+                </div>
+            </div>
+
+            <div class="pro">
+                <img src="img/women-pro/wp2/EID-98e1ba3fbee5f9f52eccc8853dfc7e3cf13c687c.jpeg" width="200" alt="">
+
+                <div class="des">
+                    <span>MARS</span>
+                    <h5>Slim Fit Fine-knit polo-neck jumper</h5>
+                    <h4>EGP 1499.00</h4>
+                    <div class="cart"><a href="#"><img src="img/Products/pngegg.png" width="25" alt=""></a></div>
+                </div>
+            </div>
+
+            <div class="pro">
+                <img src="img/women-pro/wp3/EID-477333f65a0d356d03f0c41ed3a42b8c8da2cbfb.jpeg" width="200" alt="">
+
+                <div class="des">
+                    <span>MARS</span>
+                    <h5>Slim Fit Fine-knit polo-neck jumper</h5>
+                    <h4>EGP 1499.00</h4>
+                    <div class="cart"><a href="#"><img src="img/Products/pngegg.png" width="25" alt=""></a></div>
+                </div>
+            </div>
+
+            <div class="pro">
+                <img src="img/women-pro/wp4/EID-c3f94d78bc0dfa19ec99fe35b8a77de4ceb1cd2e.jpeg" width="200" alt="">
+
+                <div class="des">
+                    <span>MARS</span>
+                    <h5>Slim Fit Fine-knit polo-neck jumper</h5>
+                    <h4>EGP 1499.00</h4>
+                    <div class="cart"><a href="#"><img src="img/Products/pngegg.png" width="25" alt=""></a></div>
+                </div>
+            </div>
+
         </div>
-      </div>
     </section>
 
-    <!-- LOOKBOOK TRIPTYCH -->
-    <section class="editorial-section">
-      <div class="container">
-        <div class="section-header-bar" data-reveal="up">
-          <div class="section-title-group">
-            <span class="eyebrow">04 / Editorial Plates</span>
-            <h2>Field Notes from the <em>Red Planet</em></h2>
-          </div>
-          <a href="contact.html" class="section-aside-link">Book Atelier Appointment →</a>
-        </div>
+    <section id="banner" class="section-m1">
+        <h4>Repair Services</h4>
+        <h2>Up To <span>%70 OFF</span> - All T-shirts & Accessories</h2>
+        <button class="normal">Explore More</button>
 
-        <div class="lookbook-triptych" data-stagger-grid>
-          <a href="men.html" class="lookbook-card">
-            <img src="img/pexels-cottonbro-5119929.jpg" alt="Sandstone Overcoat Editorial" data-parallax="7">
-            <div class="lookbook-card-overlay">
-              <span>Plate 01 · Outerwear</span>
-              <h3>Dune Trench Discipline</h3>
-              <p>Architectural draping over obsidian fine-gauge knitwear.</p>
-            </div>
-          </a>
-
-          <a href="men.html" class="lookbook-card">
-            <img src="img/banner/pexels-marcos-sanchez-620772900-29253011.jpg" alt="Monochrome Red-Trim Utility Editorial" data-parallax="7">
-            <div class="lookbook-card-overlay">
-              <span>Plate 02 · Utility</span>
-              <h3>Vermilion Seam Accents</h3>
-              <p>Stark monochrome essentials punctuated by Martian rust trim.</p>
-            </div>
-          </a>
-
-          <a href="women.html" class="lookbook-card">
-            <img src="img/banner/pexels-cottonbro-6698322.jpg" alt="After-Hours Fleece & Streetwear" data-parallax="7">
-            <div class="lookbook-card-overlay">
-              <span>Plate 03 · Heavy Fleece</span>
-              <h3>Nocturnal Volume</h3>
-              <p>480 GSM drop-shoulder silhouettes cut for after-hours movement.</p>
-            </div>
-          </a>
-        </div>
-      </div>
     </section>
-  </main>
 
-  <!-- Unified Luxury Footer -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="index.html" class="brand-mark">
-            <svg class="brand-emblem" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-              <circle cx="16" cy="16" r="6" fill="#c84b31"/>
-              <ellipse cx="16" cy="16" rx="14" ry="5.5" transform="rotate(-24 16 16)" stroke="#f4efe8" stroke-width="1.2"/>
-              <circle cx="27.5" cy="11.2" r="1.8" fill="#b89166"/>
-            </svg>
-            <span class="brand-wordmark">MARS</span>
-          </a>
-          <p>Avant-garde minimalist apparel crafted in Cairo. Sculpted proportions, dense natural textiles, and dark planetary restraint.</p>
-          <div class="footer-coords">30.0444° N · 31.2357° E · CAIRO, EGYPT</div>
+    <section id="sm-banner" class="section-p1">
+        <div class="banner-box">
+            <h4>Deals</h4>
+            <h2>buy 2 get 1 free</h2>
+            <span>The best classic dress is on sale at MARS</span>
+            <button class="white">learn more</button>
+        </div>
+        <div class="banner-box banner-box2">
+            <h4>Fall/Winter</h4>
+            <h2>upcoming season</h2>
+            <span>The best classic dress is on sale at MARS</span>
+            <button class="white">Collection</button>
+        </div>
+    </section>
+
+    <section id="banner3">
+        <div class="banner-box">
+            <h2>SEASONAL SALE</h2>
+            <h3>Summer Collection-50% OFF</h3>
+        </div>
+        <div class="banner-box banner-box2">
+            <h2>NEW FOOTWEAR COLLECTION</h2>
+            <h3>Fall/Winter 2024</h3>
+        </div>
+        <div class="banner-box banner-box3">
+            <h2>HOODIES</h2>
+            <h3>New & Trendy</h3>
+        </div>
+    </section>
+
+    <footer class="section-p1">
+        <div class="footer-col">
+            <img class="logo" src="img/logo.png" width="65" alt="Company Logo">
+            <p style="font-size:13px; margin-top:15px;">MARS — Fashion for the bold. Men &amp; Women collections crafted
+                with care.</p>
         </div>
 
         <div class="footer-col">
-          <h4>Collections</h4>
-          <ul>
-            <li><a href="men.html">Men's Archive (08)</a></li>
-            <li><a href="women.html">Women's Archive (08)</a></li>
-            <li><a href="sproduct.html?id=m-01">Signature Polo Knit</a></li>
-            <li><a href="wsproduct.html?id=w-01">Wide Twill Trousers</a></li>
-          </ul>
+            <h4>About Us</h4>
+            <ul>
+                <li><a href="about.html">Who We Are</a></li>
+                <li><a href="contact.html">Contact Information</a></li>
+                <li><a href="#">Shipping &amp; Delivery</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms &amp; Conditions</a></li>
+            </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Maison</h4>
-          <ul>
-            <li><a href="about.html">About the Atelier</a></li>
-            <li><a href="contact.html">Contact &amp; Showroom</a></li>
-            <li><a href="#featured-archive">Featured Silhouettes</a></li>
-            <li><a href="#editorial-campaign">AW26 Campaign</a></li>
-          </ul>
+            <h4>Customer Service</h4>
+            <ul>
+                <li><a href="signin.html">Login to Account</a></li>
+                <li><a href="cart.html">Shopping Cart</a></li>
+                <li><a href="#">Wishlist</a></li>
+                <li><a href="#">Order Tracking</a></li>
+            </ul>
         </div>
 
-        <div class="footer-col">
-          <h4>Client Services</h4>
-          <ul>
-            <li><a href="cart.html">Shopping Bag</a></li>
-            <li><a href="signin.html">Client Sign In (Demo)</a></li>
-            <li><a href="createNEW.html">Create Account (Demo)</a></li>
-            <li><a href="contact.html">Shipping &amp; Inquiries</a></li>
-          </ul>
+        <div class="copyright">
+            &copy; 2025 MARS. All rights reserved.
         </div>
-      </div>
+    </footer>
 
-      <div class="footer-bottom">
-        <span>&copy; 2026 MARS ATELIER. ALL RIGHTS RESERVED.</span>
-        <span>RED HORIZON · STATIC FRONT-END SHOWCASE</span>
-      </div>
-    </div>
-  </footer>
 
-  <!-- GSAP 3 + ScrollTrigger CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
-  <!-- Storefront Modules -->
-  <script src="catalog.js" defer></script>
-  <script src="script.js" defer></script>
-  <script src="mars-motion.js" defer></script>
-  <script type="module" src="mars-scene.js"></script>
+<script src="script.js"></script>
 </body>
+
 </html>
