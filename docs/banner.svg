@@ -224,13 +224,13 @@
   <!-- Bottom Technical Spec Pills -->
   <g transform="translate(88, 266)">
     <rect x="0" y="0" width="144" height="30" fill="#121010" stroke="#c84b31" stroke-opacity="0.7" stroke-width="1"/>
-    <text x="72" y="19" text-anchor="middle" class="pill-text">THREE.JS WEBGL</text>
+    <text x="72" y="19" text-anchor="middle" class="pill-text">HTML5 + CSS3</text>
 
     <rect x="158" y="0" width="176" height="30" fill="#121010" stroke="#f4efe8" stroke-opacity="0.22" stroke-width="1"/>
-    <text x="246" y="19" text-anchor="middle" class="pill-text">GSAP SCROLLTRIGGER</text>
+    <text x="246" y="19" text-anchor="middle" class="pill-text">VANILLA JAVASCRIPT</text>
 
     <rect x="348" y="0" width="166" height="30" fill="#121010" stroke="#f4efe8" stroke-opacity="0.22" stroke-width="1"/>
-    <text x="431" y="19" text-anchor="middle" class="pill-text">LIVE CATALOG FILTER</text>
+    <text x="431" y="19" text-anchor="middle" class="pill-text">16 PRODUCTS</text>
 
     <rect x="528" y="0" width="154" height="30" fill="#121010" stroke="#b89166" stroke-opacity="0.55" stroke-width="1"/>
     <text x="605" y="19" text-anchor="middle" class="pill-text">PERSISTENT BAG</text>
