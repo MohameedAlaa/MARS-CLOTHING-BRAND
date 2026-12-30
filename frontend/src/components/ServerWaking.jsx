@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { SERVER_WAKING } from "../services/api";
+import Spinner from "./ui/Spinner";
 
 /** Explains the long first wait when the free server has gone to sleep. */
 export default function ServerWaking() {
@@ -13,8 +14,12 @@ export default function ServerWaking() {
 
   if (!waking) return null;
   return (
-    <p role="status" className="bg-rim px-5 py-2 text-center text-sm font-medium">
-      The store is waking up. The first visit can take about a minute.
-    </p>
+    <div
+      role="status"
+      className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-center gap-2 bg-planet text-white px-4 py-3 text-center"
+    >
+      <Spinner />
+      The store is opening. The first load can take about a minute.
+    </div>
   );
 }

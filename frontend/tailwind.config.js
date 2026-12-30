@@ -3,26 +3,22 @@ export default {
   content: ["./index.html", "./src/**/*.{js,jsx}"],
   theme: {
     extend: {
-      // All taken from the logo: its indigo outline, its red planet and its orange rim.
       colors: {
-        ink: { DEFAULT: "#1d1360", soft: "#5c5785", faint: "#dcdbe8" },
-        planet: { DEFAULT: "#cf3a12", deep: "#ab2c0a" },
-        rim: "#f5a02c",
-        haze: "#f0f0f7",
+        // The night sky, the haze at its edge, and the planet. The planet is used sparingly.
+        ink: { DEFAULT: "#120d26", soft: "#676278" },
+        mist: { DEFAULT: "#dcdae2", light: "#f3f2f6" },
+        planet: "#b03c17",
       },
-      fontFamily: { sans: ["Archivo Variable", "system-ui", "sans-serif"] },
-      fontSize: {
-        display: ["clamp(2.25rem, 1.2rem + 3.6vw, 4.25rem)", { lineHeight: "1.02" }],
-        title: ["clamp(1.625rem, 1.2rem + 1.5vw, 2.5rem)", { lineHeight: "1.1" }],
-      },
-      maxWidth: { page: "88rem" },
+      fontFamily: { sans: ["Archivo Variable", "Arial", "sans-serif"] },
+      maxWidth: { page: "100rem" },
+      transitionTimingFunction: { glide: "cubic-bezier(.16,1,.3,1)" },
       keyframes: {
-        "slide-in": { from: { transform: "translateX(100%)" } },
-        "swap-in": { from: { opacity: 0, transform: "scale(1.03)" } },
+        swap: { from: { clipPath: "inset(0 0 100% 0)", transform: "scale(1.12)" } },
+        drop: { from: { opacity: 0, transform: "translateY(-1rem)" } },
       },
       animation: {
-        "slide-in": "slide-in 260ms cubic-bezier(0.22, 1, 0.36, 1)",
-        "swap-in": "swap-in 300ms cubic-bezier(0.22, 1, 0.36, 1)",
+        swap: "swap .7s cubic-bezier(.16,1,.3,1)",
+        drop: "drop .5s cubic-bezier(.16,1,.3,1)",
       },
     },
   },

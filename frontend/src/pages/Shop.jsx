@@ -1,94 +1,84 @@
-import { useCallback } from "react";
 import { useSearchParams } from "react-router-dom";
-import { ProductGrid } from "../components/ProductCard";
-import LoadError from "../components/ui/LoadError";
-import useLoad from "../hooks/useLoad";
-import useTitle from "../hooks/useTitle";
+import Catalogue from "../components/Catalogue";
+import ProductCard from "../components/ProductCard";
 import { DEPARTMENTS, LAYERS } from "../lib/store";
-import storeService from "../services/storeService";
+import useTitle from "../hooks/useTitle";
 
-const SORTS = { featured: "Featured", "price-low": "Lowest price", "price-high": "Highest price" };
+const SORTS = {
+  "price-low": (a, b) => a.price - b.price,
+  "price-high": (a, b) => b.price - a.price,
+};
 
-/** One department, or the search results when no department is given. */
 export default function Shop({ department }) {
   const [params, setParams] = useSearchParams();
-  const q = department ? "" : (params.get("q") ?? "");
-  const sort = params.get("sort") in SORTS ? params.get("sort") : "featured";
-  const layer = LAYERS.find(({ id }) => id === params.get("layer"))?.id;
+  const layer = params.get("layer") ?? "";
+  const sort = params.get("sort") ?? "";
+  useTitle(DEPARTMENTS[department]);
 
-  const load = useCallback(
-    () => storeService.getProducts({ department, q: q || undefined, sort }),
-    [department, q, sort],
-  );
-  const { data, error, reload } = useLoad(load);
-
-  const title = department ? DEPARTMENTS[department] : q ? `Results for “${q}”` : "Everything";
-  useTitle(title);
-
-  const set = (name, value) =>
+  const choose = (name, value) =>
     setParams(
-      (current) => {
-        if (value) current.set(name, value);
-        else current.delete(name);
-        return current;
+      (now) => {
+        if (value) now.set(name, value);
+        else now.delete(name);
+        return now;
       },
       { replace: true, preventScrollReset: true },
     );
 
-  // Answers from the previous department stay in `data` until the new ones arrive.
-  const products = data?.every((p) => !department || p.department === department) ? data : null;
-  const layers = LAYERS.filter(({ id }) => products?.some((p) => p.layer === id));
-  const shown = products?.filter((p) => !layer || p.layer === layer);
-
   return (
-    <div className="page py-10 sm:py-14">
-      <h1 className="text-display">{title}</h1>
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-        <div role="group" aria-label="Layer" className="-mx-1 flex min-h-11 flex-wrap gap-2">
-          {layers.length > 1 &&
-            [{ id: undefined, name: "All" }, ...layers].map(({ id, name }) => (
-              <button
-                key={name}
-                type="button"
-                aria-pressed={layer === id}
-                onClick={() => set("layer", id)}
-                className={`min-h-11 rounded-full border px-4 font-medium transition-colors ${
-                  layer === id ? "border-ink bg-ink text-white" : "border-ink/30 hover:border-ink"
-                }`}
-              >
-                {name}
-              </button>
-            ))}
-        </div>
-        <label className="flex items-center gap-2">
-          <span className="soft">Sort by</span>
-          <select
-            value={sort}
-            onChange={(e) => set("sort", e.target.value === "featured" ? "" : e.target.value)}
-            className="min-h-11 rounded-lg bg-white pr-2 font-medium"
-          >
-            {Object.entries(SORTS).map(([id, name]) => (
-              <option key={id} value={id}>
-                {name}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
+    <Catalogue>
+      {(products) => {
+        const range = products.filter((p) => p.department === department);
+        const layers = LAYERS.filter((l) => range.some((p) => p.layer === l.id));
+        const shown = range.filter((p) => !layer || p.layer === layer);
+        if (SORTS[sort]) shown.sort(SORTS[sort]);
 
-      <div className="mt-8">
-        {error ? (
-          <LoadError error={error} onRetry={reload} />
-        ) : shown?.length === 0 ? (
-          <p className="max-w-md py-10 text-lg">
-            {q
-              ? "Nothing matches. Try one word, like jacket, or a color, like navy."
-              : "Nothing here at the moment."}
-          </p>
-        ) : (
-          <ProductGrid products={shown} eager={4} />
-        )}
-      </div>
-    </div>
+        return (
+          <div className="page page-top">
+            <h1>{DEPARTMENTS[department]}</h1>
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-5">
+              <div role="group" aria-label="Filter by layer" className="flex flex-wrap gap-3">
+                {[{ id: "", label: "Everything" }, ...layers].map(({ id, label }) => (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-pressed={layer === id}
+                    onClick={() => choose("layer", id)}
+                    className={`choice ${layer === id ? "choice-on" : ""}`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <label className="flex items-center gap-3">
+                <span className="shrink-0">Sort by</span>
+                <select value={sort} onChange={(e) => choose("sort", e.target.value)} className="input !w-auto">
+                  <option value="">Featured</option>
+                  <option value="price-low">Lowest price</option>
+                  <option value="price-high">Highest price</option>
+                </select>
+              </label>
+            </div>
+            <p role="status" className="mt-6 text-ink-soft">
+              {shown.length === 1 ? "1 piece" : `${shown.length} pieces`}
+            </p>
+            {shown.length ? (
+              <div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-10 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-4">
+                {shown.map((product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
+            ) : (
+              <p className="mt-4">
+                Nothing here at the moment.{" "}
+                <button type="button" onClick={() => setParams({})} className="link">
+                  Show everything
+                </button>
+              </p>
+            )}
+          </div>
+        );
+      }}
+    </Catalogue>
   );
 }

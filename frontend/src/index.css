@@ -6,92 +6,152 @@
 
 @layer base {
   html {
-    scroll-padding-top: 6rem;
-    -webkit-text-size-adjust: 100%;
+    @apply scroll-pt-24 bg-white font-sans text-ink antialiased;
   }
-  body {
-    @apply bg-white font-sans text-ink antialiased;
-  }
-  /* Wide letters, like the ones on the logo */
+  /* Wide, light letters, the same proportions as the wordmark. */
   h1,
-  h2,
-  .wide {
-    font-stretch: 122%;
-    font-weight: 640;
-    text-wrap: balance;
+  h2 {
+    font-stretch: 125%;
+    font-weight: 380;
+    @apply text-balance leading-[1.06] tracking-[-0.03em];
+  }
+  h1 {
+    @apply text-4xl sm:text-6xl;
+  }
+  h2 {
+    @apply text-3xl sm:text-5xl;
   }
   h3 {
-    font-weight: 600;
+    @apply font-medium;
   }
   :focus-visible {
-    @apply outline outline-2 outline-offset-2 outline-planet;
+    @apply outline outline-2 outline-offset-4 outline-planet;
   }
-  dialog::backdrop {
-    background: rgb(29 19 96 / 0.45);
-  }
-  body:has(dialog[open]) {
-    overflow: hidden;
+  ::selection {
+    @apply bg-planet text-white;
   }
 }
 
 @layer components {
   .page {
-    @apply mx-auto w-full max-w-page px-5 sm:px-8 lg:px-12;
+    @apply mx-auto w-full max-w-page px-4 sm:px-10;
   }
+  .page-top {
+    @apply pb-28 pt-12 sm:pt-20;
+  }
+  /* The planet's colour passes across a button from the left. */
   .btn {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 text-base font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50;
+    font-stretch: 112%;
+    background-image: linear-gradient(theme(colors.planet), theme(colors.planet));
+    background-size: 0 100%;
+    @apply inline-flex min-h-[3.25rem] items-center justify-center gap-2 bg-ink bg-no-repeat px-8 py-3 text-center font-medium text-white transition-[background-size,color] duration-500 ease-glide hover:bg-[length:100%_100%] disabled:cursor-not-allowed disabled:bg-none disabled:opacity-50;
   }
-  .btn-main {
-    @apply btn bg-planet text-white hover:bg-planet-deep;
+  .btn-plain {
+    @apply bg-transparent text-ink ring-1 ring-inset ring-ink hover:text-white hover:ring-planet disabled:text-ink-soft;
   }
-  .btn-line {
-    @apply btn border border-ink/30 hover:border-ink;
-  }
-  .btn-ink {
-    @apply btn bg-ink text-white hover:bg-ink/85;
+  .btn-light {
+    @apply bg-white text-ink hover:text-white;
   }
   .link {
-    @apply font-medium underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-planet;
-  }
-  .icon-btn {
-    @apply inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-haze;
+    @apply font-medium underline decoration-1 underline-offset-[5px] transition-colors hover:text-planet;
   }
   .input {
-    @apply block min-h-12 w-full rounded-lg border border-ink/30 bg-white px-4 py-2.5 text-base text-ink placeholder:text-ink-soft/70 focus:border-ink focus:outline focus:outline-2 focus:outline-offset-0 focus:outline-ink;
+    @apply min-h-12 w-full rounded-none border border-ink-soft bg-white px-3 py-2 text-base text-ink placeholder:text-ink-soft focus:border-ink aria-[invalid=true]:border-planet;
   }
-  .input[aria-invalid="true"] {
-    @apply border-planet;
+  .choice {
+    @apply inline-flex min-h-11 min-w-12 cursor-pointer items-center justify-center gap-2 px-4 ring-1 ring-inset ring-ink-soft transition-colors duration-300 hover:ring-ink;
   }
-  .soft {
-    @apply text-ink-soft;
+  .choice-on {
+    @apply bg-ink text-white ring-ink;
   }
-  .notice {
-    @apply rounded-lg bg-planet/10 px-4 py-3 text-planet-deep;
+}
+
+/* ── Opening ────────────────────────────────────────────────────────── */
+
+/* The planet's disc is the window through which the campaign photo opens. */
+.aperture {
+  --x: 50%;
+  --y: 41%;
+  clip-path: circle(0 at var(--x) var(--y));
+}
+@media (min-width: 640px) {
+  .aperture {
+    --x: 66%;
+    --y: 50%;
   }
-  /* On a phone the photo starts below the headline, and its sky fades into the background */
-  @media (max-width: 639px) {
-    .hero-photo {
-      mask-image: linear-gradient(transparent, #000 14%);
+}
+.aperture-open {
+  clip-path: none;
+  animation: aperture 2.1s cubic-bezier(0.7, 0, 0.16, 1);
+}
+.aperture-open > * {
+  animation: settle 3.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes aperture {
+  from { clip-path: circle(0 at var(--x) var(--y)); }
+  to { clip-path: circle(125% at var(--x) var(--y)); }
+}
+@keyframes settle {
+  from { scale: 1.35; }
+}
+
+/* A line of the headline comes up from behind its own baseline. */
+.line {
+  @apply -mb-[0.12em] block overflow-hidden pb-[0.12em];
+}
+.line > span {
+  @apply block;
+  animation: rise 1.3s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+@keyframes rise {
+  from { transform: translateY(115%); }
+}
+
+/* ── Scrolling ──────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Photos are uncovered from below as they arrive. */
+    .uncover {
+      animation: uncover linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 32%;
+    }
+    /* A photo taller than its frame moves slower than the page. */
+    .drift {
+      animation: drift linear both;
+      animation-timeline: view();
     }
   }
-  /* The curve of a planet, rising over the bottom of the opening photo */
-  .horizon {
-    position: absolute;
-    left: 50%;
-    bottom: 0;
-    width: max(150vw, 60rem);
-    aspect-ratio: 1;
-    transform: translate(-50%, calc(100% - clamp(3rem, 9vw, 9rem)));
-    border-radius: 50%;
-    background: #fff;
-  }
+}
+@keyframes uncover {
+  from { clip-path: inset(100% 0 0 0); transform: translateY(12%); }
+}
+@keyframes drift {
+  from { transform: translateY(-9%) scale(1.2); }
+  to { transform: translateY(9%) scale(1.2); }
+}
+
+/* ── Between pages ──────────────────────────────────────────────────── */
+
+::view-transition-group(*) {
+  animation-duration: 0.65s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
 }
 
 @media (prefers-reduced-motion: reduce) {
   *,
-  *::before,
-  *::after {
+  ::before,
+  ::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     transition-duration: 0.01ms !important;
   }
 }

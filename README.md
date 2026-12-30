@@ -1,42 +1,58 @@
 <img src="./docs/banner.svg" alt="The word MARS, filled with moving fashion photos from the store" width="100%" />
 
-# MARS
+# MARS Clothing Brand
 
-An online clothing store with a React front end, a FastAPI back end and a PostgreSQL database.
+An online clothing store: browse men's and women's clothes, build a whole outfit layer by layer, order without an account and pay on delivery. The owner manages orders, prices and stock from the same site.
 
-## What it does
+| Home | Outfit builder |
+| :---: | :---: |
+| <img src="docs/screenshots/home.jpg" alt="Home page with three people in long coats on a desert hill" width="440" /> | <img src="docs/screenshots/outfit.jpg" alt="Outfit builder with one piece per layer" width="440" /> |
+| **Product** | **Prices and stock** |
+| <img src="docs/screenshots/product.jpg" alt="Product page with photos and sizes" width="440" /> | <img src="docs/screenshots/stock.jpg" alt="Owner's page for prices and stock" width="440" /> |
 
-- **Build an outfit:** choose a base, a middle and an outer layer and trousers, see the total, and add everything to the bag at once.
-- **Shop:** men's and women's pages with filters by layer, sorting, search, photo galleries and stock per size.
-- **Order:** cash on delivery, with or without an account. The server checks prices and stock again, so two people cannot buy the last piece, and pressing the button twice makes one order.
-- **Track:** an order number and phone number are enough. Signed-in shoppers see all their orders.
-- **Manage the store:** the owner moves orders along, edits prices and stock, hides products and reads messages. Cancelling an order puts its pieces back in stock.
+## Features
 
-There is no card payment, Google sign-in or email sending.
+- **Outfit builder**: pick one piece for each layer (base, middle, outer, bottoms), leave out what you don't need, let **Surprise me** choose, and add it all in one size.
+- **Motion**: the home page opens through a planet drawn live with WebGL, and product photos travel from the list to their page. Everything holds still for people who ask their device for less motion.
+- **Shopping**: filter by layer, sort by price, search, and a bag that is still there after closing the page.
+- **Orders**: guest or signed-in checkout, cash on delivery, and tracking by order number and phone.
+- **Stock**: counted per size. Two people cannot buy the last piece, and cancelling an order puts it back.
+- **Store management**: move orders from placed to shipped to delivered, edit prices and stock, hide products, read contact messages.
 
-## Built with
+## How it works
 
-| Part | Used | Hosted on |
-| --- | --- | --- |
-| `frontend/` | React 18, Vite, Tailwind CSS, React Router | Vercel |
-| `backend/` | FastAPI, SQLAlchemy 2, Alembic, JWT | Render |
-| Database | PostgreSQL (SQLite in development) | Render |
+```mermaid
+flowchart LR
+    Site["React site<br/>Vercel"] -->|JSON + JWT| API["FastAPI<br/>Render"]
+    API --> DB[("PostgreSQL<br/>Render")]
+```
 
-To put it online, follow [DEPLOY.md](DEPLOY.md).
+| Part | Built with |
+| --- | --- |
+| `frontend/` | React 18, Vite 8, React Router 7, Tailwind CSS 3 |
+| `backend/app/` | FastAPI, SQLAlchemy 2, Pydantic 2, Alembic migrations in `backend/migrations/` |
+| `backend/tests/` | pytest, on SQLite and PostgreSQL |
 
-## Run it
+The `.html`, `.css` and `.js` files and `img/` in the top folder are the first version of the site, kept until the new one is live.
 
-You need Python 3.11 and Node.js 20.19 or newer. In one terminal:
+## Run it locally
+
+You need Python 3.11 and Node.js 20.19 or newer.
+
+Backend, on http://127.0.0.1:8000 (interactive API docs at `/docs`):
 
 ```bash
 cd backend
-python -m venv .venv && source .venv/bin/activate
+python -m venv venv
+source venv/bin/activate        # Windows: .\venv\Scripts\Activate.ps1
 pip install -r requirements-dev.txt
 cp .env.example .env
 uvicorn app.main:app --reload
 ```
 
-In another:
+The first start makes a SQLite database with the products in it. To manage the store, set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env` and restart.
+
+Frontend, on http://localhost:5173, in a second terminal:
 
 ```bash
 cd frontend
@@ -44,20 +60,11 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173). To manage the store, set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `backend/.env`, restart the API and sign in with them.
-
-## Tests
+## Test
 
 ```bash
-cd backend && pytest
+cd backend && ruff check . && python -m pytest -q
+cd frontend && npm run lint && npm run build
 ```
 
-They use SQLite. Set `TEST_DATABASE_URL` to an empty PostgreSQL database to run the same tests there. CI runs both.
-
-## The first version
-
-The original site, in plain HTML, CSS and JavaScript, is still in the root folder: open `index.html`.
-
-## License
-
-MIT License
+To put it online, follow [DEPLOY.md](DEPLOY.md).

@@ -15,10 +15,10 @@ export default class ErrorBoundary extends Component {
   render() {
     if (!this.state.failed) return this.props.children;
     return (
-      <div role="alert" className="page py-24">
-        <h1 className="text-title">This page didn&apos;t load</h1>
-        <p className="soft mt-3">There may be a newer version of the store. Reload to get it.</p>
-        <button type="button" onClick={() => window.location.reload()} className="btn-main mt-8">
+      <div role="alert" className="page page-top">
+        <h1>This page didn&apos;t load</h1>
+        <p className="mt-4">The site may have been updated. Reload to get the new version.</p>
+        <button type="button" onClick={() => window.location.reload()} className="btn mt-6">
           Reload
         </button>
       </div>

@@ -1,93 +1,74 @@
-import { useEffect, useRef } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import BagLine from "../components/BagLine";
+import { useRef, useState } from "react";
+import { Link, Navigate, useNavigate } from "react-router-dom";
+import Catalogue from "../components/Catalogue";
 import Field from "../components/ui/Field";
+import Notice from "../components/ui/Notice";
+import Spinner from "../components/ui/Spinner";
 import { useAuth } from "../context/AuthContext";
-import { useCart } from "../context/CartContext";
-import useSubmit from "../hooks/useSubmit";
-import useTitle from "../hooks/useTitle";
-import { GOVERNORATES } from "../lib/governorates";
-import { price } from "../lib/store";
+import { useBag } from "../context/BagContext";
+import { useCatalogue } from "../context/CatalogueContext";
+import { errorMessage } from "../lib/errors";
+import { GOVERNORATES, money } from "../lib/store";
 import storeService from "../services/storeService";
+import useTitle from "../hooks/useTitle";
 
-export default function Checkout() {
-  useTitle("Check out");
-  const navigate = useNavigate();
+function CheckoutForm() {
   const { user } = useAuth();
-  const { lines, total, blocked, clear, refresh } = useCart();
-  // The same id for every try with this bag, so a lost answer cannot order twice.
-  const attempt = useRef({ bag: null, id: null });
+  const { lines, gone, total, clear } = useBag();
+  const { reload } = useCatalogue();
+  const navigate = useNavigate();
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
+  const attempt = useRef({});
+  const placed = useRef(false);
 
-  useEffect(() => {
-    refresh().catch(() => {}); // the server checks again anyway
-  }, [refresh]);
+  if (!placed.current && (!lines.length || gone.length)) return <Navigate to="/bag" replace />;
 
-  const { busy, error, fields, submit } = useSubmit(async (form) => {
-    const items = lines.map((l) => ({ variant_id: l.variantId, quantity: l.quantity }));
-    const bag = JSON.stringify([items, form]);
-    if (attempt.current.bag !== bag) attempt.current = { bag, id: crypto.randomUUID() };
+  const submit = async (event) => {
+    event.preventDefault();
+    if (sending) return;
+    const order = {
+      ...Object.fromEntries(new FormData(event.currentTarget)),
+      expected_total: total,
+      items: lines.map((l) => ({ variant_id: l.variant.id, quantity: l.quantity })),
+    };
+    // Sending the same order again keeps its id, so a lost answer cannot order twice.
+    const contents = JSON.stringify(order);
+    if (attempt.current.contents !== contents)
+      attempt.current = { contents, id: crypto.randomUUID() };
+
+    setSending(true);
+    setError("");
     try {
-      const order = await storeService.placeOrder({
-        ...form,
-        request_id: attempt.current.id,
-        expected_total: total,
-        items,
-      });
-      navigate("/order-placed", { replace: true, state: { order } });
+      const saved = await storeService.placeOrder({ ...order, request_id: attempt.current.id });
+      placed.current = true;
+      navigate("/track", { replace: true, state: { order: saved, justPlaced: true } });
       clear();
+      reload();
     } catch (err) {
-      if (err.response?.status === 409) await refresh().catch(() => {});
-      throw err;
+      setError(errorMessage(err));
+      setSending(false);
+      if (err.response?.status === 409) reload(); // stock or a price changed
     }
-  });
-
-  if (!lines.length) {
-    return (
-      <div className="page py-16">
-        <h1 className="text-title">Your bag is empty</h1>
-        <p className="soft mt-3 text-lg">Add something to it, then come back here to order.</p>
-        <Link to="/" className="btn-main mt-8">
-          Go to the store
-        </Link>
-      </div>
-    );
-  }
+  };
 
   return (
-    <div className="page grid gap-x-20 gap-y-12 py-10 lg:grid-cols-[1.2fr_1fr] lg:py-14">
-      <form onSubmit={submit} className="max-w-xl">
-        <h1 className="text-title">Where should it go?</h1>
-        {!user && (
-          <p className="soft mt-3">
-            You don&apos;t need an account.{" "}
-            <Link to="/account" state={{ from: "/checkout" }} className="link text-ink">
-              Sign in
-            </Link>{" "}
-            if you want this order saved in yours.
-          </p>
-        )}
-        <div className="mt-8 grid gap-5 sm:grid-cols-2">
-          <Field
-            key={user?.email}
-            label="Full name"
-            name="name"
-            autoComplete="name"
-            defaultValue={user?.name}
-            required
-            minLength={2}
-            maxLength={80}
-            error={fields.name}
-          />
-          <Field
-            label="Mobile number"
-            name="phone"
-            type="tel"
-            autoComplete="tel"
-            required
-            error={fields.phone}
-            hint="The courier calls it. For example 01012345678"
-          />
-          <Field label="Governorate" name="governorate" as="select" required defaultValue="" error={fields.governorate}>
+    <div className="page page-top">
+      <h1>Check out</h1>
+      <div className="mt-10 grid gap-12 lg:grid-cols-[1fr_22rem] lg:gap-16">
+        <form onSubmit={submit} className="grid max-w-2xl gap-5 sm:grid-cols-2">
+          {!user && (
+            <p className="sm:col-span-2">
+              No account needed.{" "}
+              <Link to="/sign-in" state={{ from: "/checkout" }} className="link">
+                Sign in
+              </Link>{" "}
+              to keep this order in your account.
+            </p>
+          )}
+          <Field label="Full name" name="name" autoComplete="name" defaultValue={user?.name} required minLength={2} maxLength={80} />
+          <Field label="Mobile number" name="phone" type="tel" autoComplete="tel" placeholder="01012345678" required maxLength={20} />
+          <Field label="Governorate" name="governorate" autoComplete="address-level1" defaultValue="" required className="sm:col-span-2">
             <option value="" disabled>
               Choose one
             </option>
@@ -96,55 +77,49 @@ export default function Checkout() {
             ))}
           </Field>
           <Field
-            className="sm:col-span-2"
             label="Address"
             name="address"
             autoComplete="street-address"
+            hint="Area, street, building, floor and flat"
+            rows={3}
             required
             minLength={8}
             maxLength={300}
-            error={fields.address}
-            hint="Street, building, floor and flat"
-          />
-          <Field
             className="sm:col-span-2"
-            label="Note for the courier (optional)"
-            name="note"
-            maxLength={300}
-            error={fields.note}
           />
-        </div>
-        {error && (
-          <p role="alert" className="notice mt-6">
-            {error}
+          <Field label="Note for the courier (optional)" name="note" maxLength={300} className="sm:col-span-2" />
+          <Notice className="sm:col-span-2">{error}</Notice>
+          <button type="submit" disabled={sending} className="btn sm:col-span-2">
+            {sending && <Spinner />}
+            {sending ? "Placing your order" : `Place order, ${money(total)}`}
+          </button>
+        </form>
+        <section aria-label="Your bag" className="order-first self-start bg-mist-light p-6 lg:order-none">
+          <ul className="space-y-3">
+            {lines.map(({ product, variant, quantity }) => (
+              <li key={variant.id} className="flex justify-between gap-4">
+                <span>
+                  {product.name}, {variant.size}
+                  {quantity > 1 && ` × ${quantity}`}
+                </span>
+                <span className="shrink-0">{money(product.price * quantity)}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5 flex justify-between border-t border-ink-soft pt-5 text-xl font-semibold">
+            <span>Total</span> <span>{money(total)}</span>
           </p>
-        )}
-        <button type="submit" disabled={busy || blocked} className="btn-main mt-8 w-full sm:w-auto">
-          {busy ? "Placing your order…" : `Place order, ${price(total)}`}
-        </button>
-        <p className="soft mt-3">You pay the courier in cash.</p>
-      </form>
-
-      <section aria-labelledby="summary" className="lg:border-l lg:border-ink-faint lg:pl-12">
-        <h2 id="summary" className="text-xl">
-          Your bag
-        </h2>
-        <ul className="mt-2 divide-y divide-ink-faint">
-          {lines.map((line) => (
-            <BagLine key={line.variantId} line={line} />
-          ))}
-        </ul>
-        <dl className="space-y-2 border-t border-ink-faint pt-5">
-          <div className="flex justify-between">
-            <dt>Delivery</dt>
-            <dd>Free</dd>
-          </div>
-          <div className="flex justify-between text-lg font-semibold">
-            <dt>Total</dt>
-            <dd className="tabular-nums">{price(total)}</dd>
-          </div>
-        </dl>
-      </section>
+          <p className="mt-3">Delivery is free. Pay in cash when it arrives.</p>
+          <Link to="/bag" className="link mt-4 inline-block">
+            Change your bag
+          </Link>
+        </section>
+      </div>
     </div>
   );
+}
+
+export default function Checkout() {
+  useTitle("Check out");
+  return <Catalogue>{() => <CheckoutForm />}</Catalogue>;
 }

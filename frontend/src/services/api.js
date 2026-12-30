@@ -40,7 +40,7 @@ function firstResponseDone(ok) {
   setWaking(false);
 }
 
-// ── Requests: token and the user's calendar day ─────────────────────
+// ── Requests: attach the token ─────────────────────
 api.interceptors.request.use((config) => {
   if (!configured) {
     const error = new Error("VITE_API_URL is not set");
