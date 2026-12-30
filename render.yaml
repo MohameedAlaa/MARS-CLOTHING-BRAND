@@ -1,8 +1,8 @@
-# Render Blueprint for the API. The database is on Supabase, the site on Vercel.
+# Render Blueprint for the API and its database. The site is on Vercel.
 # Step-by-step guide: DEPLOY.md
 services:
   - type: web
-    name: mars-store-backend
+    name: mars-clothing-backend
     runtime: python
     plan: free
     region: frankfurt
@@ -20,10 +20,20 @@ services:
         generateValue: true
       - key: CORS_ORIGINS
         value: https://mars-clothing-brand.vercel.app
-      # Asked for when the Blueprint is created:
       - key: DATABASE_URL
-        sync: false
+        fromDatabase:
+          name: mars-db
+          property: connectionString
+      # Asked for when the Blueprint is created:
       - key: ADMIN_EMAIL
         sync: false
       - key: ADMIN_PASSWORD
         sync: false
+
+databases:
+  # A free database expires 30 days after it is created. See DEPLOY.md.
+  - name: mars-db
+    plan: free
+    region: frankfurt
+    postgresMajorVersion: "17"
+    ipAllowList: [] # only the API above can connect

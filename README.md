@@ -24,7 +24,7 @@ An online clothing store: browse men's and women's clothes, build a whole outfit
 ```mermaid
 flowchart LR
     Site["React site<br/>Vercel"] -->|JSON + JWT| API["FastAPI<br/>Render"]
-    API --> DB[("PostgreSQL<br/>Supabase")]
+    API --> DB[("PostgreSQL<br/>Render")]
 ```
 
 | Part | Built with |
