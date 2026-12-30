@@ -1,4 +1,4 @@
-<img src="./docs/banner.svg" alt="MARS Clothing Brand Banner" width="100%" />
+<img src="./docs/banner.svg" alt="The word MARS, filled with moving fashion photos from the store" width="100%" />
 
 # MARS Clothing Brand
 
