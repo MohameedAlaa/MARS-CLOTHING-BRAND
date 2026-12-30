@@ -7,6 +7,8 @@ export const SIGNED_OUT = "mars:signed-out";
 export const SERVER_WAKING = "mars:server-waking";
 
 const WAKING_AFTER_MS = 4_000;
+const RETRY_EVERY_MS = 3_000;
+const RETRY_FOR_MS = 90_000;
 
 /** Accept "https://host", "https://host/" and "https://host/api/v1". */
 function resolveBaseURL(url) {
@@ -40,6 +42,17 @@ function firstResponseDone(ok) {
   setWaking(false);
 }
 
+/**
+ * While the server starts or restarts, its host refuses requests outright.
+ * Reading again is safe, so those are repeated; orders and forms never are.
+ */
+function shouldRetry({ config, response, code }) {
+  const starting = response ? [502, 503, 504].includes(response.status) : code === "ERR_NETWORK";
+  return (
+    starting && config?.method === "get" && navigator.onLine && Date.now() - config.startedAt < RETRY_FOR_MS
+  );
+}
+
 // ── Requests: attach the token ─────────────────────
 api.interceptors.request.use((config) => {
   if (!configured) {
@@ -48,6 +61,7 @@ api.interceptors.request.use((config) => {
     throw error;
   }
   if (tokens.access) config.headers.Authorization = `Bearer ${tokens.access}`;
+  config.startedAt ??= Date.now();
   watchFirstResponse();
   return config;
 });
@@ -83,6 +97,12 @@ api.interceptors.response.use(
   async (error) => {
     if (axios.isCancel(error)) throw error;
     const { config, response } = error;
+    if (shouldRetry(error)) {
+      answered = false; // so that the visitor is told why this takes long
+      watchFirstResponse();
+      await new Promise((resolve) => setTimeout(resolve, RETRY_EVERY_MS));
+      return api(config);
+    }
     firstResponseDone(Boolean(response));
 
     // On /auth/login a 401 means a wrong password, not an expired session.
