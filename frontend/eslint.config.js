@@ -16,7 +16,7 @@ export default [
     rules: {
       "react-hooks/rules-of-hooks": "error",
       "react-hooks/exhaustive-deps": "error",
-      "react-refresh/only-export-components": ["warn", { allowExportNames: ["useAuth", "useCart"] }],
+      "react-refresh/only-export-components": ["warn", { allowExportNames: ["useAuth", "useBag", "useCatalogue"] }],
       // Without eslint-plugin-react, components used only in JSX look unused.
       "no-unused-vars": ["error", { varsIgnorePattern: "^[A-Z]", argsIgnorePattern: "^[A-Z_]" }],
     },

@@ -1,36 +1,35 @@
 import { Link } from "react-router-dom";
+import { Banner } from "../components/Photo";
 import useTitle from "../hooks/useTitle";
 
 export default function About() {
   useTitle("About");
   return (
     <>
-      <img
-        src="/img/dunes-2200.webp"
-        srcSet="/img/dunes-1000.webp 1000w, /img/dunes-2200.webp 2200w"
-        sizes="100vw"
-        alt="Three people in grey coats standing in front of desert hills"
-        className="h-[50vh] w-full object-cover object-[50%_70%] sm:h-[65vh]"
-      />
-      <div className="page grid gap-x-16 gap-y-8 py-14 sm:py-20 lg:grid-cols-2">
-        <h1 className="max-w-[14ch] text-display">A clothing brand from Cairo</h1>
+      <div className="h-[min(48rem,80vh)] overflow-hidden">
+        <Banner
+          name="rocks"
+          alt="Two models in caps and clear raincoats on red rock under a deep blue sky"
+          eager
+          className="drift h-full w-full object-[50%_15%]"
+        />
+      </div>
+      <div className="page grid gap-10 py-20 sm:py-32 lg:grid-cols-2 lg:gap-16">
+        <h1>A clothing brand from Cairo, named after the red planet</h1>
         <div className="max-w-prose space-y-5 text-lg leading-relaxed">
           <p>
-            MARS makes modern clothes for men and women: fine knits, sweatshirts, jackets and wide trousers. What
-            you wear says who you are, so the pieces are plain enough to make your own.
+            Mars and the desert around Cairo have something in common: they are hot in the sun and cold the
+            moment it sets. One outfit has to cover both.
           </p>
           <p>
-            We sort the store by layer instead of by trend. Start with something thin, put a knit over it, and
-            finish with a jacket. When the evening gets colder, you add one. When it warms up, you take one off.
+            So we sort our clothes by layer. A thin one against the skin, a warm one over it, and a jacket for
+            when you step outside. Each layer is made to go with the others, for men and for women.
           </p>
-          <div className="flex flex-wrap gap-3 pt-3">
-            <Link to="/men" className="btn-main">
-              Shop men
+          <p>
+            <Link to="/outfit" className="btn mt-3">
+              Build an outfit
             </Link>
-            <Link to="/women" className="btn-main">
-              Shop women
-            </Link>
-          </div>
+          </p>
         </div>
       </div>
     </>

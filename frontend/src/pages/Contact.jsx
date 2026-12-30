@@ -1,72 +1,73 @@
 import { useState } from "react";
 import Field from "../components/ui/Field";
+import Notice from "../components/ui/Notice";
+import Spinner from "../components/ui/Spinner";
 import { useAuth } from "../context/AuthContext";
-import useSubmit from "../hooks/useSubmit";
-import useTitle from "../hooks/useTitle";
+import { errorMessage } from "../lib/errors";
+import { CONTACT } from "../lib/store";
 import storeService from "../services/storeService";
-
-const FACTS = [
-  ["Phone", <a key="p" href="tel:+201648437645" className="link">+20 164 843 7645</a>],
-  ["Email", <a key="e" href="mailto:contact@marsclothing.eg" className="link">contact@marsclothing.eg</a>],
-  ["Hours", "Sunday to Thursday, 10:00 AM to 8:00 PM"],
-  ["Where", "Cairo, Egypt"],
-];
+import useTitle from "../hooks/useTitle";
 
 export default function Contact() {
-  useTitle("Contact");
   const { user } = useAuth();
-  const [sent, setSent] = useState(false);
-  const { busy, error, fields, submit } = useSubmit(async (data) => {
-    await storeService.sendMessage(data);
-    setSent(true);
-  });
+  const [status, setStatus] = useState("writing"); // writing, sending, sent
+  const [error, setError] = useState("");
+  useTitle("Contact");
+
+  const submit = async (event) => {
+    event.preventDefault();
+    setStatus("sending");
+    setError("");
+    try {
+      await storeService.sendMessage(Object.fromEntries(new FormData(event.currentTarget)));
+      setStatus("sent");
+    } catch (err) {
+      setError(errorMessage(err));
+      setStatus("writing");
+    }
+  };
 
   return (
-    <div className="page grid gap-x-20 gap-y-12 py-12 sm:py-16 lg:grid-cols-2">
+    <div className="page page-top grid gap-12 lg:grid-cols-2 lg:gap-16">
       <div>
-        <h1 className="text-display">Talk to us</h1>
-        <dl className="mt-10 space-y-6 text-lg">
-          {FACTS.map(([name, value]) => (
-            <div key={name}>
-              <dt className="soft text-base">{name}</dt>
-              <dd className="mt-0.5">{value}</dd>
-            </div>
-          ))}
-        </dl>
+        <h1>Contact us</h1>
+        <address className="mt-8 space-y-3 text-lg not-italic">
+          <p>
+            <a href={`mailto:${CONTACT.email}`} className="link">
+              {CONTACT.email}
+            </a>
+          </p>
+          <p>
+            <a href={CONTACT.phoneLink} className="link">
+              {CONTACT.phone}
+            </a>
+          </p>
+          <p>Cairo, Egypt</p>
+        </address>
       </div>
-      {sent ? (
-        <div role="status" className="self-start rounded-2xl bg-haze p-8">
-          <h2 className="text-xl">Your message is sent</h2>
-          <p className="soft mt-2">We answer by email.</p>
-        </div>
-      ) : (
-        <form onSubmit={submit} className="space-y-5 rounded-2xl bg-haze p-6 sm:p-8">
-          <h2 className="text-xl">Send a message</h2>
-          <div key={user?.email} className="space-y-5">
-            <Field label="Name" name="name" autoComplete="name" defaultValue={user?.name} required minLength={2} maxLength={80} error={fields.name} />
-            <Field label="Email" name="email" type="email" autoComplete="email" defaultValue={user?.email} required error={fields.email} />
-          </div>
-          <Field
-            label="Message"
-            name="body"
-            as="textarea"
-            rows={5}
-            required
-            minLength={10}
-            maxLength={2000}
-            error={fields.body}
-            hint="If it is about an order, include its number"
-          />
-          {error && (
-            <p role="alert" className="notice">
-              {error}
-            </p>
-          )}
-          <button type="submit" disabled={busy} className="btn-main">
-            {busy ? "Sending…" : "Send message"}
-          </button>
-        </form>
-      )}
+      <div role="status">
+        {status === "sent" ? (
+          <>
+            <h2>Message sent</h2>
+            <p className="mt-4">We&apos;ll answer by email.</p>
+            <button type="button" onClick={() => setStatus("writing")} className="link mt-4">
+              Write another message
+            </button>
+          </>
+        ) : (
+          // The key fills in the name once a saved session has loaded.
+          <form key={user?.email} onSubmit={submit} className="grid gap-5">
+            <Field label="Your name" name="name" autoComplete="name" defaultValue={user?.name} required minLength={2} maxLength={80} />
+            <Field label="Email" name="email" type="email" autoComplete="email" defaultValue={user?.email} required />
+            <Field label="Message" name="body" rows={6} required minLength={10} maxLength={2000} />
+            <Notice>{error}</Notice>
+            <button type="submit" disabled={status === "sending"} className="btn">
+              {status === "sending" && <Spinner />}
+              Send message
+            </button>
+          </form>
+        )}
+      </div>
     </div>
   );
 }

@@ -1,50 +1,39 @@
-import { STATUS, date, price } from "../lib/store";
+import { day, money } from "../lib/store";
 
-const STEPS = ["placed", "shipped", "delivered"];
+const STATUS = {
+  placed: "Placed. We're getting it ready.",
+  shipped: "Shipped. It's on the way.",
+  delivered: "Delivered.",
+  cancelled: "Cancelled.",
+};
 
+/** One order: what was bought, where it goes and how far it got. */
 export default function OrderCard({ order, children }) {
-  const reached = STEPS.indexOf(order.status);
   return (
-    <article className="rounded-2xl border border-ink-faint p-5 sm:p-7">
+    <article className="border-t-2 border-ink py-6">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-        <h3 className="wide text-xl">{order.number}</h3>
-        <p className="soft">{date(order.created_at)}</p>
+        <h3 className="text-lg">{order.number}</h3>
+        <p>{day(order.created_at)}</p>
       </div>
-
-      {order.status === "cancelled" ? (
-        <p className="notice mt-4">This order was cancelled.</p>
-      ) : (
-        <ol className="mt-5 grid grid-cols-3 gap-2">
-          {STEPS.map((step, i) => (
-            <li
-              key={step}
-              aria-current={i === reached ? "step" : undefined}
-              className={`border-t-4 pt-2 text-sm sm:text-base ${
-                i <= reached ? "border-planet font-medium" : "border-ink-faint text-ink-soft"
-              }`}
-            >
-              {STATUS[step]}
-            </li>
-          ))}
-        </ol>
-      )}
-
-      <ul className="mt-5 divide-y divide-ink-faint">
+      <p className={`mt-1 font-medium ${order.status === "cancelled" ? "text-planet" : ""}`}>
+        {STATUS[order.status]}
+      </p>
+      <ul className="mt-5 space-y-4">
         {order.items.map((item) => (
-          <li key={`${item.name}-${item.size}`} className="flex items-center gap-4 py-3">
-            <img src={item.image} alt="" className="h-16 w-11 rounded bg-haze object-cover" />
-            <p className="flex-1">
-              {item.name}
-              <span className="soft block text-sm">
-                Size {item.size}, {item.quantity} × {price(item.price)}
-              </span>
-            </p>
-            <p className="tabular-nums">{price(item.price * item.quantity)}</p>
+          <li key={`${item.name}-${item.size}`} className="flex gap-4">
+            <img src={item.image} alt="" width="64" height="96" className="h-24 w-16 bg-mist-light object-cover" />
+            <div className="flex-1">
+              <p className="font-medium">{item.name}</p>
+              <p className="text-ink-soft">
+                Size {item.size}, quantity {item.quantity}
+              </p>
+            </div>
+            <p>{money(item.price * item.quantity)}</p>
           </li>
         ))}
       </ul>
-      <div className="flex flex-wrap justify-between gap-x-8 gap-y-3 border-t border-ink-faint pt-4">
-        <p className="soft">
+      <div className="mt-5 flex flex-wrap justify-between gap-6">
+        <address className="max-w-prose not-italic">
           {order.name}, {order.phone}
           <br />
           {order.address}, {order.governorate}
@@ -54,8 +43,8 @@ export default function OrderCard({ order, children }) {
               Note: {order.note}
             </>
           )}
-        </p>
-        <p className="text-lg font-semibold tabular-nums">{price(order.total)}</p>
+        </address>
+        <p className="text-xl font-semibold">{money(order.total)}</p>
       </div>
       {children}
     </article>

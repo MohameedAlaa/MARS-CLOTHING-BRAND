@@ -1,140 +1,136 @@
-import { Fragment, useCallback, useMemo, useState } from "react";
+import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ProductGrid } from "../components/ProductCard";
+import Catalogue from "../components/Catalogue";
+import { ProductPhoto } from "../components/Photo";
+import ProductCard from "../components/ProductCard";
 import SizePicker from "../components/SizePicker";
-import LoadError from "../components/ui/LoadError";
-import { useCart } from "../context/CartContext";
-import useLoad from "../hooks/useLoad";
+import { useBag } from "../context/BagContext";
+import { DEPARTMENTS, LAYERS, MAX_PER_SIZE, money, soldOut } from "../lib/store";
 import useTitle from "../hooks/useTitle";
-import { DEPARTMENTS, photoAlt, price } from "../lib/store";
-import storeService from "../services/storeService";
 import NotFound from "./NotFound";
 
-const loadAll = () => storeService.getProducts();
+const GOES_WITH = {
+  base: ["mid", "outer", "bottoms"],
+  mid: ["base", "outer", "bottoms"],
+  outer: ["base", "mid", "bottoms"],
+  bottoms: ["base", "mid", "outer"],
+  dress: ["outer"],
+};
 
-function Buy({ product }) {
-  const { add } = useCart();
-  const [size, setSize] = useState(null);
-  const [asked, setAsked] = useState(false);
+/** One piece from each other layer first, then the rest. */
+function companions(product, products) {
+  const racks = GOES_WITH[product.layer].map((layer) =>
+    products.filter((p) => p.department === product.department && p.layer === layer),
+  );
+  return [...racks.map((rack) => rack[0]), ...racks.flatMap((rack) => rack.slice(1))]
+    .filter(Boolean)
+    .slice(0, 4);
+}
+
+function Details({ product, products }) {
+  const { add, quantityOf } = useBag();
+  const [size, setSize] = useState("");
+  const [message, setMessage] = useState("");
   const variant = product.variants.find((v) => v.size === size);
-  const soldOut = product.variants.every((v) => v.stock === 0);
+  const layer = LAYERS.find((l) => l.id === product.layer);
+  const single = product.images.length === 1;
+  // Photos go two to a row. An odd number ends with a row of three.
+  const pairs = product.images.length - (product.images.length % 2 ? 3 : 0);
+  const others = companions(product, products);
+  useTitle(product.name);
 
-  let note = null;
-  if (asked && !size) note = "Choose a size first";
-  else if (variant && variant.stock <= 3) note = `Only ${variant.stock} left in ${size}`;
+  const addToBag = () => {
+    if (!variant) return setMessage("Choose a size first.");
+    if (quantityOf(variant.id) >= Math.min(variant.stock, MAX_PER_SIZE))
+      return setMessage(`Your bag already has all we can sell you in ${size}.`);
+    setMessage("");
+    add([variant], [product.name]);
+  };
 
   return (
-    <div className="mt-8">
-      <p className="mb-3 font-medium">Size</p>
-      <SizePicker sizes={product.variants} value={size} onChange={setSize} name="size" />
-      <p role="status" className="mt-2 min-h-6 text-planet-deep">
-        {note}
-      </p>
-      <button
-        type="button"
-        disabled={soldOut}
-        onClick={() => (variant ? add([{ product, variant }]) : setAsked(true))}
-        className="btn-main mt-2 w-full"
-      >
-        {soldOut ? "Sold out" : "Add to bag"}
-      </button>
+    <div className="page page-top">
+      <nav aria-label="Breadcrumb" className="mb-6">
+        <Link to={`/${product.department}`} className="link">
+          {DEPARTMENTS[product.department]}
+        </Link>
+        <span aria-hidden="true" className="mx-2">
+          /
+        </span>
+        <Link to={`/${product.department}?layer=${product.layer}`} className="link">
+          {layer.label}
+        </Link>
+      </nav>
+
+      <div className="grid gap-8 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-16">
+        {/* On phones the photos are a strip to swipe; on wide screens, a contact sheet. */}
+        <ul
+          aria-label="Photos"
+          tabIndex={single ? undefined : 0}
+          className={`-mx-4 flex snap-x snap-mandatory gap-2 overflow-x-auto px-4 md:mx-0 md:grid md:overflow-visible md:px-0 ${single ? "md:max-w-lg" : "md:grid-cols-6"}`}
+        >
+          {product.images.map((src, i) => (
+            <li
+              key={src}
+              className={`snap-center ${single ? "w-full" : "w-[82%] shrink-0 md:w-auto"} ${i >= pairs ? "md:col-span-2" : "md:col-span-3"}`}
+            >
+              <ProductPhoto
+                src={src}
+                style={i === 0 ? { viewTransitionName: `photo-${product.id}` } : undefined}
+                eager={i < 2}
+                alt={`${product.name} in ${product.color.toLowerCase()}, photo ${i + 1} of ${product.images.length}`}
+              />
+            </li>
+          ))}
+        </ul>
+
+        <div className="md:sticky md:top-28 md:self-start">
+          <h1 className="!text-3xl lg:!text-5xl">{product.name}</h1>
+          <p className="mt-3 text-lg">{product.color}</p>
+          <p className="mt-1 text-xl">{money(product.price)}</p>
+          <p className="mt-6 max-w-prose leading-relaxed">{product.description}</p>
+          <div className="mt-8">
+            <SizePicker
+              options={product.variants.map((v) => ({ size: v.size, available: v.stock > 0 }))}
+              value={size}
+              onChange={(value) => {
+                setSize(value);
+                setMessage("");
+              }}
+            />
+            {variant && variant.stock <= 3 && <p className="mt-3 font-medium">Only {variant.stock} left in {size}</p>}
+          </div>
+          <button type="button" onClick={addToBag} disabled={soldOut(product)} className="btn mt-6 w-full">
+            {soldOut(product) ? "Sold out" : "Add to bag"}
+          </button>
+          <p role="status" className="mt-3 min-h-6 font-medium text-planet">
+            {message}
+          </p>
+          <p className="mt-2 border-t border-mist pt-5">Pay in cash when your order arrives.</p>
+        </div>
+      </div>
+
+      {others.length > 0 && (
+        <section className="mt-20">
+          <h2>Wear it with</h2>
+          <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-10 lg:grid-cols-4 lg:gap-x-4">
+            {others.map((other) => (
+              <ProductCard key={other.id} product={other} />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }
 
 export default function Product() {
   const { slug } = useParams();
-  const load = useCallback(() => storeService.getProduct(slug), [slug]);
-  const { data, error, reload } = useLoad(load);
-  const { data: all } = useLoad(loadAll);
-  const product = data?.slug === slug ? data : null;
-  useTitle(product?.name);
-
-  // One piece for each of the other layers.
-  const goesWith = useMemo(() => {
-    if (!product || !all) return null;
-    const others = all.filter((p) => p.department === product.department && p.layer !== product.layer);
-    const firsts = others.filter((p, i) => others.findIndex((o) => o.layer === p.layer) === i);
-    return [...firsts, ...others.filter((p) => !firsts.includes(p))].slice(0, 4);
-  }, [product, all]);
-
-  if (error?.response?.status === 404) return <NotFound what="This product isn't in the store" />;
-  if (error && !product) {
-    return (
-      <div className="page">
-        <LoadError error={error} onRetry={reload} />
-      </div>
-    );
-  }
-  if (!product) {
-    return (
-      <div className="page grid min-h-[80vh] gap-10 py-8 lg:grid-cols-[1.4fr_1fr]" aria-busy="true">
-        <div className="aspect-[2/3] rounded bg-haze" />
-      </div>
-    );
-  }
-
-  const several = product.images.length > 1;
   return (
-    <>
-      <div className="page grid gap-x-16 gap-y-8 py-6 lg:grid-cols-[1.4fr_1fr] lg:py-10">
-        <div
-          tabIndex={several ? 0 : undefined}
-          role="group"
-          aria-label="Photos"
-          className={
-            several
-              ? "-mx-5 flex snap-x snap-mandatory gap-1 overflow-x-auto px-5 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-2 lg:gap-2 lg:overflow-visible lg:px-0"
-              : "max-w-xl"
-          }
-        >
-          {product.images.map((src, i) => (
-            <img
-              key={src}
-              src={src}
-              alt={i === 0 ? photoAlt(product) : `${photoAlt(product)}, photo ${i + 1}`}
-              loading={i < 2 ? "eager" : "lazy"}
-              className={`aspect-[2/3] rounded bg-haze object-cover ${
-                several ? "w-[78vw] shrink-0 snap-center sm:w-[45vw] lg:w-full" : "w-full"
-              }`}
-            />
-          ))}
-        </div>
-
-        <div>
-          <div className="lg:sticky lg:top-28">
-            <Link to={`/${product.department}`} className="link">
-              {DEPARTMENTS[product.department]}
-            </Link>
-            <h1 className="mt-4 text-title">
-              {/* Keeps hyphenated words like "roll-neck" on one line */}
-              {product.name.split(" ").map((word, i) => (
-                <Fragment key={i}>
-                  {i > 0 && " "}
-                  <span className="whitespace-nowrap">{word}</span>
-                </Fragment>
-              ))}
-            </h1>
-            <p className="soft mt-2 text-lg">{product.color}</p>
-            <p className="mt-4 text-2xl font-medium tabular-nums">{price(product.price)}</p>
-            <Buy key={product.id} product={product} />
-            <p className="mt-8 max-w-prose text-lg leading-relaxed">{product.description}</p>
-            <ul className="soft mt-6 space-y-1">
-              <li>Free delivery</li>
-              <li>Pay in cash when it arrives</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      {goesWith?.length > 0 && (
-        <section className="page pb-24 pt-14" aria-labelledby="with">
-          <h2 id="with" className="mb-8 text-title">
-            Wear it with
-          </h2>
-          <ProductGrid products={goesWith} />
-        </section>
-      )}
-    </>
+    <Catalogue>
+      {(products) => {
+        const product = products.find((p) => p.slug === slug);
+        return product ? <Details key={slug} product={product} products={products} /> : <NotFound />;
+      }}
+    </Catalogue>
   );
 }

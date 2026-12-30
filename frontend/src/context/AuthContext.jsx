@@ -2,28 +2,40 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import { SIGNED_OUT } from "../services/api";
 import authService from "../services/authService";
 import tokens from "../services/tokens";
+import { errorMessage } from "../lib/errors";
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(() => Boolean(tokens.access));
+  // Set when a saved session could not be checked, e.g. while offline.
+  const [error, setError] = useState(null);
+
+  const restoreSession = useCallback(async () => {
+    if (!tokens.access) return;
+    setLoading(true);
+    setError(null);
+    try {
+      setUser(await authService.getMe());
+    } catch (err) {
+      // An invalid session was already cleared by the API client. Anything
+      // else is temporary, so the shopper stays signed in and can retry.
+      if (tokens.access) setError(errorMessage(err));
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
   const logout = useCallback(() => {
     tokens.clear();
     setUser(null);
+    setError(null);
   }, []);
 
   useEffect(() => {
-    if (!tokens.access) return;
-    // An invalid session is cleared by the API client. Anything else is
-    // temporary, and the shop works without an account meanwhile.
-    authService
-      .getMe()
-      .then(setUser)
-      .catch(() => {})
-      .finally(() => setLoading(false));
-  }, []);
+    restoreSession();
+  }, [restoreSession]);
 
   useEffect(() => {
     window.addEventListener(SIGNED_OUT, logout);
@@ -33,13 +45,14 @@ export function AuthProvider({ children }) {
   const enter = useCallback(async (answer) => {
     tokens.save(answer);
     setUser(await authService.getMe());
+    setError(null);
   }, []);
   const login = useCallback(async (data) => enter(await authService.login(data)), [enter]);
   const register = useCallback(async (data) => enter(await authService.register(data)), [enter]);
 
   const value = useMemo(
-    () => ({ user, loading, login, register, logout }),
-    [user, loading, login, register, logout],
+    () => ({ user, loading, error, login, register, logout, retry: restoreSession }),
+    [user, loading, error, login, register, logout, restoreSession],
   );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

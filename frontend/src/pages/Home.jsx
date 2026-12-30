@@ -1,108 +1,66 @@
 import { Link } from "react-router-dom";
+import Catalogue from "../components/Catalogue";
+import Hero from "../components/Hero";
 import OutfitBuilder from "../components/OutfitBuilder";
-import { ProductGrid } from "../components/ProductCard";
-import LoadError from "../components/ui/LoadError";
-import useLoad from "../hooks/useLoad";
+import { Banner } from "../components/Photo";
+import ProductCard from "../components/ProductCard";
 import useTitle from "../hooks/useTitle";
-import storeService from "../services/storeService";
 
-const photo = (name) => ({
-  src: `/img/${name}-2200.webp`,
-  srcSet: `/img/${name}-1000.webp 1000w, /img/${name}-2200.webp 2200w`,
-});
-
-const loadProducts = () => storeService.getProducts();
-
-/* A few from each side of the store, most photographed first. */
-const pickFeatured = (products) =>
-  ["men", "women"].flatMap((d) =>
-    products
-      .filter((p) => p.department === d && p.layer !== "bottoms")
-      .sort((a, b) => b.images.length - a.images.length)
-      .slice(0, 4),
-  );
+const FEATURED = ["m4", "w2", "m5", "w6"]; // photo ids
 
 export default function Home() {
   useTitle();
-  const { data: products, error, reload } = useLoad(loadProducts);
-
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-[#b9bfc4]">
-        <img
-          {...photo("hero")}
-          sizes="100vw"
-          alt="Three people in long grey coats sitting on a sand dune"
-          fetchpriority="high"
-          className="hero-photo absolute inset-x-0 bottom-0 -z-10 h-[62%] w-full object-cover object-[78%_0%] sm:h-full sm:object-[72%_30%]"
-        />
-        <div className="page flex min-h-[min(50rem,calc(100svh-4.5rem))] sm:min-h-[min(46rem,calc(100svh-4.5rem))] flex-col justify-start pb-48 pt-12 sm:pt-20">
-          <h1 className="max-w-[11ch] text-display">Dressed for a cold planet</h1>
-          <p className="mt-5 max-w-xs text-lg font-medium sm:max-w-sm sm:text-xl">
-            Knits, jackets and trousers made to go over one another
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/men" className="btn-main">
-              Shop men
-            </Link>
-            <Link to="/women" className="btn-main">
-              Shop women
-            </Link>
-          </div>
-        </div>
-        <div className="horizon" aria-hidden="true" />
-      </section>
+      <Hero />
 
-      {error && !products ? (
-        <div className="page">
-          <LoadError error={error} onRetry={reload} />
-        </div>
-      ) : products ? (
-        products.length > 0 && <OutfitBuilder products={products} />
-      ) : (
-        <div className="min-h-[60rem]" aria-busy="true" />
-      )}
+      <Catalogue>
+        {(products) => (
+          <>
+            <section className="bg-mist-light py-20 sm:py-32">
+              <div className="page">
+                <OutfitBuilder products={products} />
+              </div>
+            </section>
+            <section className="page py-20 sm:py-32">
+              <h2>Four to start with</h2>
+              <div className="mt-12 grid grid-cols-2 gap-x-3 gap-y-10 lg:grid-cols-4 lg:gap-x-4">
+                {FEATURED.map((id) => products.find((p) => p.images[0].includes(`/${id}-`)))
+                  .filter(Boolean)
+                  .map((product) => (
+                    <ProductCard key={product.id} product={product} />
+                  ))}
+              </div>
+            </section>
+          </>
+        )}
+      </Catalogue>
 
-      <section className="grid md:grid-cols-2">
+      {/* Two doors: the one you point at opens wider. */}
+      <section aria-label="Collections" className="flex flex-col gap-1 md:h-[min(88vh,56rem)] md:flex-row">
         {[
-          ["men", "Men", "Three men in padded jackets and knitted hats", "object-[50%_20%]"],
-          ["women", "Women", "A woman in a camel hooded sweatshirt in a canyon", "object-[50%_100%]"],
-        ].map(([id, name, alt, position]) => (
-          <Link key={id} to={`/${id}`} className="group relative block overflow-hidden bg-ink">
-            <img
-              {...photo(id)}
-              sizes="(min-width: 768px) 50vw, 100vw"
+          ["/men", "Men", "men", "Three men in padded coats and knitted hats under a clear sky"],
+          ["/women", "Women", "women", "A woman in a rust-coloured hoodie in front of a rock face"],
+        ].map(([to, label, photo, alt]) => (
+          <Link
+            key={to}
+            to={to}
+            viewTransition
+            className="group relative h-[70vh] overflow-hidden text-white transition-[flex-grow] duration-1000 ease-glide focus-visible:-outline-offset-8 md:h-auto md:flex-1 md:hover:grow-[1.7]"
+          >
+            <Banner
+              name={photo}
               alt={alt}
-              loading="lazy"
-              className={`aspect-[4/3] w-full object-cover md:aspect-square lg:aspect-[5/4] ${position}`}
+              sizes="(min-width: 768px) 65vw, 130vw"
+              className="drift absolute inset-0 h-full w-full"
             />
-            <span className="absolute bottom-5 left-5 flex min-h-12 items-center rounded-full bg-white px-6 text-lg font-semibold transition-colors group-hover:bg-ink group-hover:text-white sm:bottom-8 sm:left-8">
-              Shop {name.toLowerCase()}
+            <span className="absolute inset-0 bg-gradient-to-t from-ink/75 to-transparent to-60%" />
+            <span className="absolute bottom-8 left-4 text-5xl font-light tracking-[-0.03em] [font-stretch:125%] sm:bottom-12 sm:left-10 sm:text-7xl">
+              {label}
+              <span className="mt-3 block h-px origin-left scale-x-[.25] bg-current transition-transform duration-1000 ease-glide group-hover:scale-x-100" />
             </span>
           </Link>
         ))}
-      </section>
-
-      <section className="page py-20 sm:py-28" aria-labelledby="featured">
-        <h2 id="featured" className="mb-8 text-title">
-          Tops and jackets
-        </h2>
-        {!error && <ProductGrid products={products && pickFeatured(products)} />}
-      </section>
-
-      <section className="bg-haze">
-        <dl className="page grid gap-8 py-14 md:grid-cols-3 md:gap-12">
-          {[
-            ["Pay when it arrives", "Give the courier cash at your door. There is no card to enter here."],
-            ["Free delivery", "The total in your bag is all you pay."],
-            ["Order without an account", "Your order number and phone are enough to track it."],
-          ].map(([name, detail]) => (
-            <div key={name}>
-              <dt className="wide text-xl">{name}</dt>
-              <dd className="soft mt-2 max-w-xs">{detail}</dd>
-            </div>
-          ))}
-        </dl>
       </section>
     </>
   );

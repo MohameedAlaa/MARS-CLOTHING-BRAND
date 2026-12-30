@@ -76,8 +76,9 @@ def test_same_checkout_twice_is_one_order(client):
 
 def test_refuses_wrong_total_and_too_many(client):
     product = first(client)
-    wrong = order_for(product, expected_total=1)
-    assert client.post("/api/v1/orders", json=wrong).status_code == 409
+    assert (
+        client.post("/api/v1/orders", json=order_for(product, expected_total=1)).status_code == 409
+    )
     double = order_for(product, 6)
     double["items"] *= 2
     double["expected_total"] *= 2
