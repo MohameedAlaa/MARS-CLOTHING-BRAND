@@ -1,4 +1,4 @@
-import { Suspense, useEffect } from "react";
+import { Suspense, useLayoutEffect } from "react";
 import { Outlet, useLocation, useNavigationType } from "react-router-dom";
 import AddedToBag from "../components/AddedToBag";
 import ErrorBoundary from "../components/ErrorBoundary";
@@ -11,7 +11,7 @@ export default function MainLayout() {
   const { pathname } = useLocation();
   const how = useNavigationType();
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (how !== "POP") window.scrollTo(0, 0);
   }, [pathname, how]);
 

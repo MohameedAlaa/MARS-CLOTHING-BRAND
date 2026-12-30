@@ -12,7 +12,8 @@ An online clothing store: browse men's and women's clothes, build a whole outfit
 
 ## Features
 
-- **Outfit builder**: pick one piece for each layer (base, middle, outer, bottoms), leave out what you don't need and add it all in one size.
+- **Outfit builder**: pick one piece for each layer (base, middle, outer, bottoms), leave out what you don't need, let **Surprise me** choose, and add it all in one size.
+- **Motion**: the home page opens through a planet drawn live with WebGL, and product photos travel from the list to their page. Everything holds still for people who ask their device for less motion.
 - **Shopping**: filter by layer, sort by price, search, and a bag that is still there after closing the page.
 - **Orders**: guest or signed-in checkout, cash on delivery, and tracking by order number and phone.
 - **Stock**: counted per size. Two people cannot buy the last piece, and cancelling an order puts it back.

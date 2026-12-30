@@ -13,15 +13,16 @@ export function Banner({ name, alt, className = "", eager = false, sizes = "100v
   );
 }
 
-export function ProductPhoto({ src, alt = "", className = "", eager = false }) {
+export function ProductPhoto({ src, alt = "", className = "", eager = false, style }) {
   return (
     <img
       src={src}
+      style={style}
       alt={alt}
       width="420"
       height="630"
       loading={eager ? "eager" : "lazy"}
-      className={`aspect-[2/3] w-full bg-sky-light object-cover ${className}`}
+      className={`aspect-[2/3] w-full bg-mist-light object-cover ${className}`}
     />
   );
 }

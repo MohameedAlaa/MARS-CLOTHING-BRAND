@@ -6,7 +6,7 @@ export default function Notice({ children, onRetry, className = "" }) {
   return (
     <div
       role="alert"
-      className={`flex flex-wrap items-center gap-3 rounded border border-planet px-4 py-3 text-planet ${className}`}
+      className={`flex flex-wrap items-center gap-3 border border-planet px-4 py-3 text-planet ${className}`}
     >
       <CircleAlert size={20} aria-hidden="true" className="shrink-0" />
       <p className="min-w-0 flex-1">{children}</p>

@@ -9,11 +9,11 @@ import useTitle from "../hooks/useTitle";
 function Line({ line: { product, variant, quantity } }) {
   const { setQuantity } = useBag();
   const most = Math.min(variant.stock, MAX_PER_SIZE);
-  const step = "grid size-11 place-items-center hover:bg-sky-light disabled:text-sky";
+  const step = "grid size-11 place-items-center hover:bg-mist-light disabled:text-mist";
   return (
-    <li className="flex gap-4 border-t border-sky py-5 sm:gap-6">
+    <li className="flex gap-4 border-t border-mist py-5 sm:gap-6">
       <Link to={`/product/${product.slug}`} className="shrink-0">
-        <img src={product.images[0]} alt="" width="96" height="144" className="h-36 w-24 bg-sky-light object-cover" />
+        <img src={product.images[0]} alt="" width="96" height="144" className="h-36 w-24 bg-mist-light object-cover" />
       </Link>
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex flex-wrap justify-between gap-x-6">
@@ -22,7 +22,7 @@ function Line({ line: { product, variant, quantity } }) {
           </Link>
           <p className="font-medium">{money(product.price * quantity)}</p>
         </div>
-        <p className="text-indigo-soft">
+        <p className="text-ink-soft">
           {product.color}, size {variant.size}
         </p>
         {quantity > most && (
@@ -31,7 +31,7 @@ function Line({ line: { product, variant, quantity } }) {
           </p>
         )}
         <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-3">
-          <div className="flex items-center rounded ring-1 ring-inset ring-indigo-soft">
+          <div className="flex items-center rounded-none ring-1 ring-inset ring-ink-soft">
             <button
               type="button"
               onClick={() => setQuantity(variant.id, quantity > most ? most : quantity - 1)}
@@ -103,7 +103,7 @@ function Contents() {
             ))}
           </ul>
         </div>
-        <section aria-label="Total" className="self-start bg-sky-light p-6">
+        <section aria-label="Total" className="self-start bg-mist-light p-6">
           <p className="flex items-baseline justify-between text-xl font-semibold">
             <span>Total</span> <span>{money(total)}</span>
           </p>

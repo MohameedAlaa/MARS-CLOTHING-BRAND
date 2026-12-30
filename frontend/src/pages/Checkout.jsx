@@ -94,7 +94,7 @@ function CheckoutForm() {
             {sending ? "Placing your order" : `Place order, ${money(total)}`}
           </button>
         </form>
-        <section aria-label="Your bag" className="order-first self-start bg-sky-light p-6 lg:order-none">
+        <section aria-label="Your bag" className="order-first self-start bg-mist-light p-6 lg:order-none">
           <ul className="space-y-3">
             {lines.map(({ product, variant, quantity }) => (
               <li key={variant.id} className="flex justify-between gap-4">
@@ -106,7 +106,7 @@ function CheckoutForm() {
               </li>
             ))}
           </ul>
-          <p className="mt-5 flex justify-between border-t border-indigo-soft pt-5 text-xl font-semibold">
+          <p className="mt-5 flex justify-between border-t border-ink-soft pt-5 text-xl font-semibold">
             <span>Total</span> <span>{money(total)}</span>
           </p>
           <p className="mt-3">Delivery is free. Pay in cash when it arrives.</p>

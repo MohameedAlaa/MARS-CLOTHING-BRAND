@@ -10,7 +10,7 @@ const STATUS = {
 /** One order: what was bought, where it goes and how far it got. */
 export default function OrderCard({ order, children }) {
   return (
-    <article className="border-t-2 border-indigo py-6">
+    <article className="border-t-2 border-ink py-6">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
         <h3 className="text-lg">{order.number}</h3>
         <p>{day(order.created_at)}</p>
@@ -21,10 +21,10 @@ export default function OrderCard({ order, children }) {
       <ul className="mt-5 space-y-4">
         {order.items.map((item) => (
           <li key={`${item.name}-${item.size}`} className="flex gap-4">
-            <img src={item.image} alt="" width="64" height="96" className="h-24 w-16 bg-sky-light object-cover" />
+            <img src={item.image} alt="" width="64" height="96" className="h-24 w-16 bg-mist-light object-cover" />
             <div className="flex-1">
               <p className="font-medium">{item.name}</p>
-              <p className="text-indigo-soft">
+              <p className="text-ink-soft">
                 Size {item.size}, quantity {item.quantity}
               </p>
             </div>

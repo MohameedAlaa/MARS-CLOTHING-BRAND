@@ -13,7 +13,7 @@ export default function Messages() {
   return (
     <ul>
       {messages.map((message) => (
-        <li key={message.id} className="border-t border-sky py-6">
+        <li key={message.id} className="border-t border-mist py-6">
           <div className="flex flex-wrap justify-between gap-x-6">
             <h3>{message.name}</h3>
             <p>{day(message.created_at)}</p>

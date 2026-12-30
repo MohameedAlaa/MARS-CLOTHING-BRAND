@@ -33,7 +33,7 @@ export default function Field({ label, hint, children, className = "", type, row
         {children}
       </Input>
       {hint && (
-        <p id={`${id}-hint`} className="mt-1.5 text-sm text-indigo-soft">
+        <p id={`${id}-hint`} className="mt-1.5 text-sm text-ink-soft">
           {hint}
         </p>
       )}

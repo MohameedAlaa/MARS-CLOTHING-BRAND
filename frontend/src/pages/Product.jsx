@@ -75,6 +75,7 @@ function Details({ product, products }) {
             >
               <ProductPhoto
                 src={src}
+                style={i === 0 ? { viewTransitionName: `photo-${product.id}` } : undefined}
                 eager={i < 2}
                 alt={`${product.name} in ${product.color.toLowerCase()}, photo ${i + 1} of ${product.images.length}`}
               />
@@ -83,9 +84,9 @@ function Details({ product, products }) {
         </ul>
 
         <div className="md:sticky md:top-28 md:self-start">
-          <h1 className="!text-3xl lg:!text-4xl">{product.name}</h1>
+          <h1 className="!text-3xl lg:!text-5xl">{product.name}</h1>
           <p className="mt-3 text-lg">{product.color}</p>
-          <p className="mt-1 text-2xl font-semibold">{money(product.price)}</p>
+          <p className="mt-1 text-xl">{money(product.price)}</p>
           <p className="mt-6 max-w-prose leading-relaxed">{product.description}</p>
           <div className="mt-8">
             <SizePicker
@@ -104,7 +105,7 @@ function Details({ product, products }) {
           <p role="status" className="mt-3 min-h-6 font-medium text-planet">
             {message}
           </p>
-          <p className="mt-2 border-t border-sky pt-5">Pay in cash when your order arrives.</p>
+          <p className="mt-2 border-t border-mist pt-5">Pay in cash when your order arrives.</p>
         </div>
       </div>
 

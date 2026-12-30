@@ -4,17 +4,22 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Taken from the logo: its outline, its planet and its rim.
-        indigo: { DEFAULT: "#2a168f", dark: "#1c0f63", soft: "#5a4f8c" },
-        planet: "#b92f12",
-        rim: "#ff9c2e",
-        // Taken from the sky in the desert photos.
-        sky: { DEFAULT: "#d9e0e4", light: "#eef2f4" },
+        // The night sky, the haze at its edge, and the planet. The planet is used sparingly.
+        ink: { DEFAULT: "#120d26", soft: "#676278" },
+        mist: { DEFAULT: "#dcdae2", light: "#f3f2f6" },
+        planet: "#b03c17",
       },
       fontFamily: { sans: ["Archivo Variable", "Arial", "sans-serif"] },
-      maxWidth: { page: "88rem" },
-      keyframes: { swap: { from: { opacity: 0, transform: "translateX(12px)" } } },
-      animation: { swap: "swap 0.22s ease-out" },
+      maxWidth: { page: "100rem" },
+      transitionTimingFunction: { glide: "cubic-bezier(.16,1,.3,1)" },
+      keyframes: {
+        swap: { from: { clipPath: "inset(0 0 100% 0)", transform: "scale(1.12)" } },
+        drop: { from: { opacity: 0, transform: "translateY(-1rem)" } },
+      },
+      animation: {
+        swap: "swap .7s cubic-bezier(.16,1,.3,1)",
+        drop: "drop .5s cubic-bezier(.16,1,.3,1)",
+      },
     },
   },
   plugins: [],
