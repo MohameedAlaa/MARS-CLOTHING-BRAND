@@ -25,7 +25,7 @@ export default function Admin() {
             type="button"
             aria-current={current === id ? "page" : undefined}
             onClick={() => setParams({ view: id })}
-            className={`min-h-11 font-semibold decoration-rim decoration-[3px] underline-offset-8 hover:underline ${current === id ? "underline" : ""}`}
+            className={`min-h-11 font-semibold decoration-planet decoration-[3px] underline-offset-8 hover:underline ${current === id ? "underline" : ""}`}
           >
             {label}
           </button>

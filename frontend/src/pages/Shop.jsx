@@ -59,7 +59,7 @@ export default function Shop({ department }) {
                 </select>
               </label>
             </div>
-            <p role="status" className="mt-6 text-indigo-soft">
+            <p role="status" className="mt-6 text-ink-soft">
               {shown.length === 1 ? "1 piece" : `${shown.length} pieces`}
             </p>
             {shown.length ? (

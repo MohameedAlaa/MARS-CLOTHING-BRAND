@@ -7,7 +7,7 @@ export default function SizePicker({ options, value, onChange, legend = "Size" }
         {options.map(({ size, available }) => (
           <label
             key={size}
-            className={`choice has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-rim ${value === size ? "choice-on" : ""} ${available ? "" : "!cursor-not-allowed text-indigo-soft line-through"}`}
+            className={`choice has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-planet ${value === size ? "choice-on" : ""} ${available ? "" : "!cursor-not-allowed text-ink-soft line-through"}`}
           >
             <input
               type="radio"

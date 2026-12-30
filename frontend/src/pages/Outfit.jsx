@@ -7,7 +7,7 @@ export default function Outfit() {
   return (
     <Catalogue>
       {(products) => (
-        <div className="bg-sky-light">
+        <div className="bg-mist-light">
           <div className="page page-top">
             <h1 className="sr-only">Build an outfit</h1>
             <OutfitBuilder products={products} />

@@ -16,7 +16,7 @@ export default function ServerWaking() {
   return (
     <div
       role="status"
-      className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-center gap-2 bg-rim px-4 py-3 text-center"
+      className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-center gap-2 bg-planet text-white px-4 py-3 text-center"
     >
       <Spinner />
       The store is opening. The first load can take about a minute.

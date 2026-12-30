@@ -40,12 +40,12 @@ function Row({ product, onSaved }) {
   };
 
   return (
-    <li className="border-t border-sky py-6">
+    <li className="border-t border-mist py-6">
       <form onSubmit={submit} onChange={() => setSaved(false)} className="flex flex-wrap items-end gap-x-5 gap-y-4">
-        <img src={product.images[0]} alt="" width="64" height="96" loading="lazy" className="h-24 w-16 bg-sky-light object-cover" />
+        <img src={product.images[0]} alt="" width="64" height="96" loading="lazy" className="h-24 w-16 bg-mist-light object-cover" />
         <div className="min-w-52 flex-1 self-center">
           <h3>{product.name}</h3>
-          <p className="text-indigo-soft">
+          <p className="text-ink-soft">
             {DEPARTMENTS[product.department]}, {product.color}
           </p>
         </div>
@@ -74,7 +74,7 @@ function Row({ product, onSaved }) {
           ))}
         </fieldset>
         <label className="flex min-h-11 items-center gap-2">
-          <input name="active" type="checkbox" defaultChecked={product.active} className="size-5 accent-indigo" />
+          <input name="active" type="checkbox" defaultChecked={product.active} className="size-5 accent-ink" />
           On sale in the store
         </label>
         <button type="submit" disabled={busy} className="btn min-w-24">
