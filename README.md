@@ -20,7 +20,7 @@ There is no card payment, Google sign-in or email sending.
 | --- | --- | --- |
 | `frontend/` | React 18, Vite, Tailwind CSS, React Router | Vercel |
 | `backend/` | FastAPI, SQLAlchemy 2, Alembic, JWT | Render |
-| Database | PostgreSQL (SQLite in development) | Supabase |
+| Database | PostgreSQL (SQLite in development) | Render |
 
 To put it online, follow [DEPLOY.md](DEPLOY.md).
 
