@@ -1,0 +1,97 @@
+@import "@fontsource-variable/archivo/wdth.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+  /* Wide letters, like the ones on the logo */
+  h1,
+  h2,
+  .wide {
+    font-stretch: 122%;
+    font-weight: 640;
+    text-wrap: balance;
+  }
+  h3 {
+    font-weight: 600;
+  }
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-planet;
+  }
+  dialog::backdrop {
+    background: rgb(29 19 96 / 0.45);
+  }
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  .page {
+    @apply mx-auto w-full max-w-page px-5 sm:px-8 lg:px-12;
+  }
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 text-base font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-main {
+    @apply btn bg-planet text-white hover:bg-planet-deep;
+  }
+  .btn-line {
+    @apply btn border border-ink/30 hover:border-ink;
+  }
+  .btn-ink {
+    @apply btn bg-ink text-white hover:bg-ink/85;
+  }
+  .link {
+    @apply font-medium underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-planet;
+  }
+  .icon-btn {
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-haze;
+  }
+  .input {
+    @apply block min-h-12 w-full rounded-lg border border-ink/30 bg-white px-4 py-2.5 text-base text-ink placeholder:text-ink-soft/70 focus:border-ink focus:outline focus:outline-2 focus:outline-offset-0 focus:outline-ink;
+  }
+  .input[aria-invalid="true"] {
+    @apply border-planet;
+  }
+  .soft {
+    @apply text-ink-soft;
+  }
+  .notice {
+    @apply rounded-lg bg-planet/10 px-4 py-3 text-planet-deep;
+  }
+  /* On a phone the photo starts below the headline, and its sky fades into the background */
+  @media (max-width: 639px) {
+    .hero-photo {
+      mask-image: linear-gradient(transparent, #000 14%);
+    }
+  }
+  /* The curve of a planet, rising over the bottom of the opening photo */
+  .horizon {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: max(150vw, 60rem);
+    aspect-ratio: 1;
+    transform: translate(-50%, calc(100% - clamp(3rem, 9vw, 9rem)));
+    border-radius: 50%;
+    background: #fff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
