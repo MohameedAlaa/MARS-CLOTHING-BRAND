@@ -1,0 +1,69 @@
+@import "@fontsource-variable/archivo/wdth.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-pt-24 bg-white font-sans text-indigo-dark antialiased;
+  }
+  h1,
+  h2 {
+    font-stretch: 122%;
+    @apply text-balance font-extrabold leading-[1.02] tracking-[-0.02em];
+  }
+  h1 {
+    @apply text-4xl sm:text-5xl;
+  }
+  h2 {
+    @apply text-2xl sm:text-3xl;
+  }
+  h3 {
+    @apply font-semibold;
+  }
+  :focus-visible {
+    @apply outline outline-[3px] outline-offset-2 outline-rim;
+  }
+  ::selection {
+    @apply bg-rim text-indigo-dark;
+  }
+}
+
+@layer components {
+  .page {
+    @apply mx-auto w-full max-w-page px-4 sm:px-8;
+  }
+  /* Room under the logo, which hangs below the header. */
+  .page-top {
+    @apply pb-24 pt-16 sm:pt-20;
+  }
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded bg-indigo px-6 py-3 text-center font-semibold text-white transition-shadow hover:shadow-[0_0_0_4px_theme(colors.rim)] disabled:cursor-not-allowed disabled:bg-indigo-soft disabled:shadow-none;
+  }
+  .btn-plain {
+    @apply bg-white text-indigo ring-1 ring-inset ring-indigo disabled:bg-white disabled:text-indigo-soft disabled:ring-indigo-soft;
+  }
+  .link {
+    @apply font-semibold text-indigo underline decoration-rim decoration-2 underline-offset-4 hover:decoration-indigo;
+  }
+  .input {
+    @apply min-h-12 w-full rounded border border-indigo-soft bg-white px-3 py-2 text-base text-indigo-dark placeholder:text-indigo-soft aria-[invalid=true]:border-planet;
+  }
+  .choice {
+    @apply inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded px-4 font-medium ring-1 ring-inset ring-indigo-soft hover:ring-indigo;
+  }
+  /* A chosen option wears the logo's outline: indigo, then orange. */
+  .choice-on {
+    @apply bg-indigo text-white shadow-[0_0_0_3px_theme(colors.rim)] ring-indigo;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -2,68 +2,68 @@
 
 # MARS Clothing Brand
 
-A responsive online-store front end for men's and women's fashion, built with **plain HTML, CSS and JavaScript**: no framework and no build step.
+An online clothing store: browse men's and women's clothes, build a whole outfit layer by layer, order without an account and pay on delivery. The owner manages orders, prices and stock from the same site.
 
-> **Note:** this is a front-end project. The cart is saved in the browser with `localStorage`. There is no server, database, real login or payment: the checkout button shows a "coming soon" message.
-
----
+| Home | Outfit builder |
+| :---: | :---: |
+| <img src="docs/screenshots/home.jpg" alt="Home page with three people in long coats on a desert hill" width="440" /> | <img src="docs/screenshots/outfit.jpg" alt="Outfit builder with one piece per layer" width="440" /> |
+| **Product** | **Prices and stock** |
+| <img src="docs/screenshots/product.jpg" alt="Product page with photos and sizes" width="440" /> | <img src="docs/screenshots/stock.jpg" alt="Owner's page for prices and stock" width="440" /> |
 
 ## Features
 
-- **Men's and women's collections:** 8 products each (`men.html`, `women.html`), plus featured products and sale banners on the home page.
-- **Shopping cart** (`script.js`, `cart.html`): add products from the product cards, change quantities, remove items and see the total. A badge on the bag icon shows the number of items, and the cart is still there after closing the page.
-- **Product pages** (`sproduct.html`, `wsproduct.html`): one sample page for men and one for women, with a photo gallery you switch by clicking, and an "Add to Cart" button that uses the chosen size and quantity.
-- **Sign-up form checks** (`checker.js`): name, 11-digit phone number, password length and matching passwords are checked in the browser.
-- **About and contact pages:** the contact page has a Google map and a message form layout.
-- **Responsive layout:** a menu button and adjusted layouts for tablets and phones, with short CSS entrance animations.
+- **Outfit builder**: pick one piece for each layer (base, middle, outer, bottoms), leave out what you don't need and add it all in one size.
+- **Shopping**: filter by layer, sort by price, search, and a bag that is still there after closing the page.
+- **Orders**: guest or signed-in checkout, cash on delivery, and tracking by order number and phone.
+- **Stock**: counted per size. Two people cannot buy the last piece, and cancelling an order puts it back.
+- **Store management**: move orders from placed to shipped to delivered, edit prices and stock, hide products, read contact messages.
 
----
+## How it works
 
-## Files
-
-```text
-MARS-CLOTHING-BRAND/
-├── docs/banner.svg     # Animated SVG banner (CSS keyframes)
-├── img/                # Product photos, banners, about and feature images
-├── index.html          # Home page
-├── men.html            # Men's collection
-├── women.html          # Women's collection
-├── sproduct.html       # Men's product page
-├── wsproduct.html      # Women's product page
-├── cart.html           # Shopping cart
-├── about.html          # About the brand
-├── contact.html        # Contact details, map and form
-├── signin.html         # Sign-in page (front end only)
-├── createNEW.html      # Create-account page (front end only)
-├── style.css           # Main styles
-├── script.js           # Mobile menu and cart
-└── checker.js          # Account form checks
+```mermaid
+flowchart LR
+    Site["React site<br/>Vercel"] -->|JSON + JWT| API["FastAPI<br/>Render"]
+    API --> DB[("PostgreSQL<br/>Supabase")]
 ```
 
----
+| Part | Built with |
+| --- | --- |
+| `frontend/` | React 18, Vite 8, React Router 7, Tailwind CSS 3 |
+| `backend/app/` | FastAPI, SQLAlchemy 2, Pydantic 2, Alembic migrations in `backend/migrations/` |
+| `backend/tests/` | pytest, on SQLite and PostgreSQL |
 
-## Run it
+The `.html`, `.css` and `.js` files and `img/` in the top folder are the first version of the site, kept until the new one is live.
+
+## Run it locally
+
+You need Python 3.11 and Node.js 20.19 or newer.
+
+Backend, on http://127.0.0.1:8000 (interactive API docs at `/docs`):
 
 ```bash
-git clone https://github.com/MohameedAlaa/MARS-CLOTHING-BRAND.git
-cd MARS-CLOTHING-BRAND
-python -m http.server 8000
+cd backend
+python -m venv venv
+source venv/bin/activate        # Windows: .\venv\Scripts\Activate.ps1
+pip install -r requirements-dev.txt
+cp .env.example .env
+uvicorn app.main:app --reload
 ```
 
-Then open [http://localhost:8000](http://localhost:8000). Opening `index.html` directly in a browser works too.
+The first start makes a SQLite database with the products in it. To manage the store, set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env` and restart.
 
----
+Frontend, on http://localhost:5173, in a second terminal:
 
-## Built with
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-| Part | Used |
-| --- | --- |
-| **Pages and styling** | HTML5, CSS3 (custom properties, media queries, keyframes), `Outfit` from Google Fonts |
-| **Behaviour** | Vanilla JavaScript and `localStorage` |
-| **Icons** | Font Awesome 5 |
+## Test
 
----
+```bash
+cd backend && ruff check . && python -m pytest -q
+cd frontend && npm run lint && npm run build
+```
 
-## License
-
-MIT License
+To put it online, follow [DEPLOY.md](DEPLOY.md).
